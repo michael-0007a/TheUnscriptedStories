@@ -1,0 +1,26 @@
+{
+  "whatsappNumber": "+917207420835",
+  "email": "hello@theunscriptedstories.com",
+  "instagram": "https://www.instagram.com/theunscriptedstories",
+  "greeting": "Hello The Unscripted Stories! We'd love to know more about having you capture our celebration.",
+  "services": [
+    "Photography",
+    "Wedding film",
+    "Photography + film",
+    "Not sure yet"
+  ],
+  "eventTypes": [
+    "Wedding",
+    "Engagement",
+    "Elopement",
+    "Pre-wedding",
+    "Other celebration"
+  ],
+  "budgets": [
+    "Still exploring",
+    "Under ₹1 lakh",
+    "₹1–2 lakhs",
+    "₹2–4 lakhs",
+    "₹4 lakhs and above"
+  ]
+}

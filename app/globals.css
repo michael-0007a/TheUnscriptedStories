@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #050505;
+  color: #f4f4f4;
+  overflow-x: hidden;
+  cursor: auto;
+}
+
+/* Logo treatment for dark background */
+.logo-img {
+  transition: opacity 0.3s ease;
+}
+
+/* Text Reveal Effect */
+.reveal-text span {
+  color: #f4cd42;
+  background-clip: text;
+  -webkit-background-clip: text;
+  transition: color 0.1s;
+}
+
+/* Image hover effects */
+.hover-img-wrapper {
+  overflow: hidden;
+}
+.hover-img-wrapper img {
+  transition:
+    transform 1.2s cubic-bezier(0.19, 1, 0.22, 1),
+    filter 0.5s ease;
+  filter: grayscale(100%);
+}
+.hover-img-wrapper:hover img,
+.hover-img-wrapper:focus-within img,
+.hover-img-wrapper.is-active img {
+  transform: scale(1.05);
+  filter: grayscale(0%);
+}
+
+/* Director portrait: same color-reveal on hover AND on tap/focus for touch + keyboard users */
+.director-photo:hover img,
+.director-photo:focus-within img,
+.director-photo.is-active img {
+  filter: grayscale(0%);
+}
+
+/* Fullscreen Menu */
+#menu-overlay {
+  clip-path: circle(0% at 100% 0);
+  transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+#menu-overlay.active {
+  clip-path: circle(150% at 100% 0);
+}
+#menu-overlay[aria-hidden="true"] {
+  visibility: hidden;
+}
+#menu-overlay.active[aria-hidden="true"] {
+  visibility: visible;
+}
+
+/* Respect users who've asked for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible focus ring for keyboard users (buttons/links rely on default otherwise
+           being suppressed by some resets in the wild) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #f4f4f4;
+  outline-offset: 3px;
+}
+
+/* Add device notch / status-bar clearance on top of the existing responsive
+           padding, without overriding Tailwind's responsive padding classes. */
+nav {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+}
+@media (min-width: 768px) {
+  nav {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #f4f4f4;
+  color: #050505;
+  padding: 12px 20px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Keep short landscape screens and touch galleries usable without changing desktop layout. */
+#menu-overlay {
+  overflow-y: auto;
+  padding: max(6rem, env(safe-area-inset-top)) 1rem 2rem;
+}
+#menu-overlay ul {
+  margin-block: auto;
+}
+#menu-overlay .menu-link {
+  transition:
+    transform 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+    color 0.2s;
+}
+#menu-overlay.active .menu-link {
+  transform: translateY(0);
+}
+.service-item {
+  opacity: 1;
+  transform: none;
+}
+@media (max-height: 600px) {
+  #menu-overlay {
+    align-items: flex-start;
+  }
+  #menu-overlay ul {
+    margin-block: 0;
+  }
+  #menu-overlay .menu-link {
+    font-size: 1.5rem;
+  }
+}

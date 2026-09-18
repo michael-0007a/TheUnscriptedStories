@@ -1,0 +1,33 @@
+{
+  "about": {
+    "eyebrow": "A little closer",
+    "title": "You live the moment.",
+    "accent": "We notice the little things.",
+    "caption": "The smallest gestures. The deepest feelings.",
+    "description": "A hand held a little tighter. Your people laughing in the next room. The pause before everything begins. These are the details that make a wedding feel like yours.",
+    "detail": "Our approach starts with paying attention — getting to know what matters to you, then giving the day room to unfold."
+  },
+  "experience": {
+    "eyebrow": "From the first hello",
+    "title": "Thoughtfully made.",
+    "accent": "Naturally felt.",
+    "steps": [
+      {
+        "title": "Tell us your world.",
+        "description": "Share your plans, your people, and what you want to remember. A conversation gives us a place to begin."
+      },
+      {
+        "title": "Be there, completely.",
+        "description": "We make room for the real day: the anticipation, the rituals, the wonderfully unexpected. Gentle direction when it helps. Space when it matters."
+      },
+      {
+        "title": "Come back to the feeling.",
+        "description": "Photographs and films bring the small moments together, so the story feels connected — from the first quiet glance to the last dance."
+      }
+    ],
+    "note": "Already have a date in mind? Tell us a little about what you’re planning."
+  },
+  "questions": {
+    "description": "A few things you might be wondering as you plan. Find more about our approach and the details on the experience page."
+  }
+}

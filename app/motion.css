@@ -1,0 +1,220 @@
+.brand-logo {
+  aspect-ratio: 440/210;
+  background: none;
+  overflow: visible;
+}
+.brand-splash {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #050505;
+  color: #fff;
+  overflow: hidden;
+}
+.brand-splash[open] {
+  display: grid;
+  place-items: center;
+}
+.brand-splash::backdrop {
+  background: #050505;
+}
+.splash-mark {
+  width: clamp(270px, 42vw, 560px);
+}
+.splash-mark .brand-logo {
+  width: 100%;
+}
+.splash-skip {
+  position: absolute;
+  bottom: max(32px, env(safe-area-inset-bottom));
+  right: clamp(24px, 5vw, 80px);
+  padding: 12px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #bbb;
+}
+.splash-skip span {
+  color: #f6d53b;
+  padding-left: 15px;
+}
+.splash-skip:focus-visible {
+  outline: 1px solid #f6d53b;
+  outline-offset: 4px;
+}
+.brand-splash .logo-disc {
+  transform-origin: 100px 111px;
+  animation: disc-arrive 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.brand-splash .logo-letter {
+  animation: letter-arrive 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--piece) * 0.075s);
+}
+.brand-splash .logo-top {
+  animation: top-arrive 0.9s 0.65s both;
+}
+.brand-splash .logo-bottom {
+  animation: bottom-arrive 0.9s 1.05s both;
+}
+[data-intro="revealing"] .brand-splash {
+  animation: splash-away 0.55s ease-in both;
+}
+[data-intro="revealing"] .brand-splash::backdrop {
+  background: transparent;
+}
+[data-intro="ready"] .brand-splash {
+  display: none;
+}
+.vine-stem {
+  stroke-dasharray: 1;
+  animation: stem-grow 1.65s cubic-bezier(0.3, 0, 0.5, 1) both;
+  animation-delay: var(--grow-delay);
+}
+.vine-leaf,
+.vine-flower,
+.vine-bud {
+  animation: botanical-unfold 1.25s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  animation-delay: var(--grow-delay);
+  transform-origin: 0 0;
+}
+.vine-dots {
+  animation: botanical-unfold 1s 2.4s both;
+}
+[data-intro="pending"] .growing-vine *,
+[data-intro="revealing"] .growing-vine * {
+  animation-play-state: paused;
+}
+@keyframes disc-arrive {
+  from {
+    opacity: 0;
+    transform: translate(-80px, 35px) rotate(-70deg) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes letter-arrive {
+  from {
+    opacity: 0;
+    transform: translate(30px, -22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes top-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bottom-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splash-away {
+  to {
+    opacity: 0;
+    transform: translateY(-2%);
+  }
+}
+@keyframes stem-grow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes botanical-unfold {
+  from {
+    opacity: 0;
+    transform: scale(0.025) rotate(-24deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-splash {
+    display: none !important;
+  }
+  .growing-vine * {
+    animation: none !important;
+  }
+}
+
+/* The title is drawn along its actual pen paths, not revealed as moving letters. */
+.brand-splash .logo-disc {
+  animation: signature-disc 0.8s ease-out both;
+}
+.brand-splash .logo-letter {
+  stroke-dasharray: 1;
+  animation: signature-ink var(--ink-duration) cubic-bezier(0.35, 0, 0.3, 1)
+    both;
+  animation-delay: var(--ink-delay);
+}
+.brand-splash .logo-top {
+  animation: signature-label 0.6s 0.2s both;
+}
+.brand-splash .logo-bottom {
+  animation: signature-label 0.65s 2.8s both;
+}
+[data-intro="revealing"] .brand-splash {
+  animation: signature-exit 0.5s ease both;
+}
+@keyframes signature-ink {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes signature-disc {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes signature-label {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes signature-exit {
+  to {
+    opacity: 0;
+  }
+}

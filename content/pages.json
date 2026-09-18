@@ -1,0 +1,26 @@
+{
+  "stories": {
+    "eyebrow": "The stories",
+    "title": "Every day is different.",
+    "accent": "So is every story.",
+    "description": "Quiet mornings, happy chaos, and the people who make it all matter. A collection of moments we’re grateful to have witnessed."
+  },
+  "about": {
+    "eyebrow": "The people behind the lens",
+    "title": "We’re here for",
+    "accent": "the real thing.",
+    "description": "A little curiosity. A lot of care. And a belief that the most meaningful photographs begin when you forget the camera is there."
+  },
+  "experience": {
+    "eyebrow": "The experience",
+    "title": "Less performing.",
+    "accent": "More being there.",
+    "description": "From our first conversation to your finished photographs and film, here’s how we make space for your day to feel like yours."
+  },
+  "contact": {
+    "eyebrow": "Let’s begin",
+    "title": "Your people. Your day.",
+    "accent": "Tell us everything.",
+    "description": "The date, the place, the feeling. Share a little about what you’re dreaming of, and we’ll take it from there."
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "hero": {
+    "image": {
+      "src": "/images/C4kNI9srFiu_cover.jpg",
+      "alt": "A bride and groom together in a sunlit woodland clearing",
+      "width": "1080",
+      "height": "607"
+    },
+    "title": "Some things",
+    "description": "The way you laugh. The way they look at you. The little things that become everything. Live them. We’ll keep them.",
+    "description2": "Let the day move around you.\nThe camera waits while people cross rooms, families gather, and small gestures become the photographs you remember first.",
+    "label": "Discover our world",
+    "eyebrow": "Wedding films & photographs",
+    "caption": "For the beautifully unplanned.",
+    "linkLabel": "Explore our stories",
+    "inquiryLabel": "Tell us yours",
+    "note": "Honest. Intimate. Yours.",
+    "accent": "can’t be scripted.",
+    "edition": "Films / Stills / Feeling",
+    "signoff": "Always, unscripted."
+  },
+  "philosophy": {
+    "eyebrow": "The philosophy",
+    "heading": "The best moments aren’t scripted.",
+    "description": "We watch first, direct lightly, and leave room for life to happen. For the laughter you didn’t plan. The glance no one else saw. The feeling you’ll want to keep.",
+    "description2": "Less posing. More living."
+  },
+  "marquee": {
+    "text": "Just as it happened."
+  },
+  "featuredStories": {
+    "stories": [
+      {
+        "id": "stories-1",
+        "title": "The quiet before “I do.”",
+        "location": "Wedding stories",
+        "description": "A dress in the garden. A pause before the ceremony. Some of the most beautiful parts of a wedding happen before anyone is watching.",
+        "linkLabel": "Explore the photographs",
+        "href": "#work",
+        "image": {
+          "src": "/images/DW6b3dLkbF3_3.jpg",
+          "alt": "Bride and groom together outside a stone wedding venue",
+          "width": "1080",
+          "height": "1439"
+        },
+        "className": "feature-block flex flex-col md:flex-row gap-8 md:gap-16 items-center",
+        "textClassName": "w-full md:w-2/5 feature-text-reveal"
+      },
+      {
+        "id": "stories-2",
+        "title": "When the night comes alive.",
+        "location": "Celebrations",
+        "description": "The music gets louder, the formalities fade, and everyone is entirely themselves. We stay for the movement, the laughter, and the wonderfully unplanned.",
+        "linkLabel": "Explore the photographs",
+        "href": "#work",
+        "image": {
+          "src": "/images/DWzARV6AcSU_1.jpg",
+          "alt": "Wedding guests celebrating around a smiling bride and groom beneath sparklers",
+          "width": "1080",
+          "height": "1440"
+        },
+        "className": "feature-block flex flex-col md:flex-row-reverse gap-8 md:gap-16 items-center",
+        "textClassName": "w-full md:w-2/5 feature-text-reveal md:text-right"
+      }
+    ],
+    "eyebrow": "Love, in its own words"
+  },
+  "archive": {
+    "images": [
+      {
+        "id": "images-1",
+        "image": {
+          "src": "/images/DW6b3dLkbF3_4.jpg",
+          "alt": "Newlyweds standing together in a leafy garden",
+          "width": "1080",
+          "height": "1440"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[55vw] md:w-[42vw] flex-shrink-0 relative"
+      },
+      {
+        "id": "images-2",
+        "image": {
+          "src": "/images/DE9QtH8hX0h_3.jpg",
+          "alt": "Couple in red wedding attire sharing a close embrace",
+          "width": "1080",
+          "height": "1350"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[45vw] md:w-[32vw] flex-shrink-0 relative"
+      },
+      {
+        "id": "images-3",
+        "image": {
+          "src": "/images/C5Vt41YBDV8_3.jpg",
+          "alt": "Black and white photograph of a couple embracing outdoors",
+          "width": "1080",
+          "height": "638"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[55vw] md:w-[42vw] flex-shrink-0 relative"
+      },
+      {
+        "id": "images-4",
+        "image": {
+          "src": "/images/DATQOA9T60c_8.jpg",
+          "alt": "Bride leaning into the groom with a smile",
+          "width": "1080",
+          "height": "1350"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[40vw] md:w-[28vw] flex-shrink-0 relative"
+      },
+      {
+        "id": "images-5",
+        "image": {
+          "src": "/images/DQMnIQxAe26_5.jpg",
+          "alt": "Wedding celebration filled with dancing guests",
+          "width": "1080",
+          "height": "720"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[60vw] md:w-[45vw] flex-shrink-0 relative"
+      },
+      {
+        "id": "images-6",
+        "image": {
+          "src": "/images/DVyVU9iEe2b_3.jpg",
+          "alt": "Close-up of the bride and groom holding hands",
+          "width": "1080",
+          "height": "720"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[45vw] md:w-[35vw] flex-shrink-0 relative"
+      },
+      {
+        "id": "images-7",
+        "image": {
+          "src": "/images/DWzARV6AcSU_6.jpg",
+          "alt": "Groom dancing with guests at an outdoor reception",
+          "width": "1080",
+          "height": "1440"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[35vw] md:w-[25vw] flex-shrink-0 relative"
+      },
+      {
+        "id": "images-8",
+        "image": {
+          "src": "/images/C9KhHecS5lT_3.jpg",
+          "alt": "Couple facing each other beside the sea",
+          "width": "1080",
+          "height": "1350"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[50vw] md:w-[40vw] flex-shrink-0 relative pr-6 sm:pr-10 md:pr-16"
+      }
+    ],
+    "eyebrow": "Moving archive",
+    "heading": "Fragments that feel found,\nnot arranged.",
+    "href": "/contact",
+    "linkLabel": "Open archive",
+    "href2": "/contact",
+    "linkLabel2": "Open archive"
+  },
+  "director": {
+    "image": {
+      "src": "/images/DVyVU9iEe2b_3.jpg",
+      "alt": "A quiet wedding detail: a couple holding hands",
+      "width": "1080",
+      "height": "720"
+    },
+    "eyebrow": "The heart behind the camera",
+    "heading": "For the feeling.\nFor the story.",
+    "description": "The Unscripted Stories is built around a love of honest moments — the nervous excitement, the familiar faces, and the joy that never follows a schedule.",
+    "description2": "We believe the best memories happen when you’re free to be yourself. So live your day. Be with your people. We’ll be there to see the story as it unfolds."
+  },
+  "testimonials": {
+    "testimonials": [
+      {
+        "id": "testimonials-1",
+        "quote": "\"Watching the film felt like remembering a dream. They didn't just capture how the day looked, they captured exactly how it felt. Utterly invisible on the day, profoundly impactful in the result.\"",
+        "attribution": "— E & J, Lake Como",
+        "className": "text-center md:text-left"
+      },
+      {
+        "id": "testimonials-2",
+        "quote": "\"We forgot the camera was even there by the second hour. Months later, the film still surprises us — small looks we didn't know we gave each other, caught without a single pose.\"",
+        "attribution": "— M & A, Provence",
+        "className": "text-center md:text-left"
+      },
+      {
+        "id": "testimonials-3",
+        "quote": "\"Our families are not photogenic people by their own admission, and every single frame still feels like us. No stiff lineups, no forced laughter. Just the day, actually happening.\"",
+        "attribution": "— R & S, Rajasthan",
+        "className": "text-center md:text-left"
+      },
+      {
+        "id": "testimonials-4",
+        "quote": "\"They gave us a full day back. No stopping every ten minutes to reset a shot — we actually got to be at our own wedding. The gallery still shocked us with what it caught.\"",
+        "attribution": "— L & K, Lake Como",
+        "className": "text-center md:text-left"
+      }
+    ],
+    "eyebrow": "Echoes"
+  },
+  "faq": {
+    "questions": [
+      {
+        "id": "questions-1",
+        "question": "How far in advance should we book?",
+        "answer": "Most couples book 6–12 months ahead, especially for peak season and destination weddings. If your date is sooner, reach out anyway — availability sometimes opens up.",
+        "className": "group py-6"
+      },
+      {
+        "id": "questions-2",
+        "question": "Do you travel for destination weddings?",
+        "answer": "Yes. Travel and accommodation are quoted separately from the coverage fee, and scoped once we know your location and dates.",
+        "className": "group py-6"
+      },
+      {
+        "id": "questions-3",
+        "question": "How long until we receive the film and gallery?",
+        "answer": "A short teaser typically arrives within a week. The full film and edited stills gallery follow within 8–10 weeks, depending on the season.",
+        "className": "group py-6"
+      },
+      {
+        "id": "questions-4",
+        "question": "Can we request specific shots or moments?",
+        "answer": "Always. A short must-have list is part of every planning call. Outside of that list, we keep the day observational rather than directed.",
+        "className": "group py-6"
+      }
+    ],
+    "eyebrow": "Questions, answered plainly"
+  },
+  "process": {
+    "steps": [
+      {
+        "id": "steps-1",
+        "number": "01",
+        "title": "Scout the room before it performs.",
+        "className": "service-item flex gap-4 sm:gap-8 md:gap-12 opacity-0 translate-y-10 border-b border-white/10 pb-8 md:pb-12"
+      },
+      {
+        "id": "steps-2",
+        "number": "02",
+        "title": "Let people move before directing them.",
+        "className": "service-item flex gap-4 sm:gap-8 md:gap-12 opacity-0 translate-y-10 border-b border-white/10 pb-8 md:pb-12"
+      },
+      {
+        "id": "steps-3",
+        "number": "03",
+        "title": "Cut for silence, pressure, and aftershock.",
+        "className": "service-item flex gap-4 sm:gap-8 md:gap-12 opacity-0 translate-y-10 border-b border-white/10 pb-8 md:pb-12"
+      }
+    ],
+    "eyebrow": "Approach and process",
+    "heading": "Quiet observation,\nthen a deliberate cut.",
+    "description": "The camera does not chase everything. It waits for the frame to become useful: shoulders relaxing, families drifting, light falling across a wall, the ceremony turning into something stranger than the schedule.",
+    "href": "/contact",
+    "linkLabel": "Discuss your day"
+  },
+  "contact": {
+    "description2": "© 2026 The Unscripted Stories."
+  },
+  "navigation": {
+    "brand": "The Unscripted Stories",
+    "logo": "/brand/logo.svg",
+    "links": [
+      {
+        "href": "/",
+        "label": "Home"
+      },
+      {
+        "href": "/stories",
+        "label": "Stories"
+      },
+      {
+        "href": "/about",
+        "label": "About"
+      },
+      {
+        "href": "/experience",
+        "label": "Experience"
+      },
+      {
+        "href": "/contact",
+        "label": "Inquire"
+      }
+    ],
+    "menu": [
+      {
+        "href": "/",
+        "label": "Home"
+      },
+      {
+        "href": "/stories",
+        "label": "Stories"
+      },
+      {
+        "href": "/about",
+        "label": "About"
+      },
+      {
+        "href": "/experience",
+        "label": "Experience"
+      },
+      {
+        "href": "/contact",
+        "label": "Inquire"
+      }
+    ]
+  },
+  "seo": {
+    "title": "The Unscripted Stories | Cinematic Wedding Films & Photography",
+    "description": "The Unscripted Stories is a cinematic wedding film and photography studio. Observational, unscripted coverage of weddings and events — real moments, clean frames, no forced drama.",
+    "socialDescription": "Wedding films and photographs with a calm, cinematic feel — made for couples who want the day remembered honestly, without rushing the feeling.",
+    "url": "https://www.theunscriptedstories.com",
+    "socialImage": "/images/DW6b3dLkbF3_1.jpg"
+  }
+}
+

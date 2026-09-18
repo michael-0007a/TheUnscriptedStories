@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>The Unscripted Stories | Cinematic Wedding Films & Photography</title>
+
+    <!-- SEO -->
+    <meta name="description" content="The Unscripted Stories is a cinematic wedding film and photography studio. Observational, unscripted coverage of weddings and events — real moments, clean frames, no forced drama.">
+    <link rel="canonical" href="https://www.theunscriptedstories.com/">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#050505">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Unscripted Stories">
+    <meta property="og:title" content="The Unscripted Stories | Cinematic Wedding Films & Photography">
+    <meta property="og:description" content="Wedding films and photographs with a calm, cinematic feel — made for couples who want the day remembered honestly, without rushing the feeling.">
+    <meta property="og:image" content="https://www.theunscriptedstories.com/og-image.jpg">
+    <meta property="og:url" content="https://www.theunscriptedstories.com/">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Unscripted Stories | Cinematic Wedding Films & Photography">
+    <meta name="twitter:description" content="Wedding films and photographs with a calm, cinematic feel — made for couples who want the day remembered honestly, without rushing the feeling.">
+    <meta name="twitter:image" content="https://www.theunscriptedstories.com/og-image.jpg">
+
+    <!-- Favicon (replace with real files when you have them) -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "The Unscripted Stories",
+      "description": "Cinematic wedding films and photography, shot in an observational documentary style.",
+      "url": "https://www.theunscriptedstories.com/",
+      "email": "hello@theunscriptedstories.com",
+      "sameAs": [
+        "https://www.instagram.com/theunscriptedstories",
+        "https://wa.me/00000000000"
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!--
+        NOTE: Tailwind is loaded from the CDN JIT compiler below. This is fine for
+        prototyping but recompiles Tailwind in the browser on every load, which is
+        slow and not meant for production. Since this is heading to a Next.js
+        rebuild, this will naturally get resolved by Tailwind's build step there —
+        flagging it here so it isn't forgotten if this HTML file ships as-is first.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- GSAP & Lenis for Smooth Scrolling -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#050505',
+                        light: '#f4f4f4',
+                        gray: '#888888'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #f4f4f4;
+            overflow-x: hidden;
+            cursor: auto;
+        }
+
+        /* Lenis Smooth Scroll CSS */
+        html.lenis {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        /* Logo treatment for dark background */
+        .logo-img {
+            filter: grayscale(100%) invert(1) brightness(1.5);
+            transition: opacity 0.3s ease;
+        }
+
+        /* Text Reveal Effect */
+        .reveal-text span {
+            color: #333;
+            background-clip: text;
+            -webkit-background-clip: text;
+            transition: color 0.1s;
+        }
+
+        /* Image hover effects */
+        .hover-img-wrapper {
+            overflow: hidden;
+        }
+        .hover-img-wrapper img {
+            transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), filter 0.5s ease;
+            filter: grayscale(100%);
+        }
+        .hover-img-wrapper:hover img,
+        .hover-img-wrapper:focus-within img,
+        .hover-img-wrapper.is-active img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        /* Director portrait: same color-reveal on hover AND on tap/focus for touch + keyboard users */
+        .director-photo:hover img,
+        .director-photo:focus-within img,
+        .director-photo.is-active img {
+            filter: grayscale(0%);
+        }
+
+        /* Fullscreen Menu */
+        #menu-overlay {
+            clip-path: circle(0% at 100% 0);
+            transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        #menu-overlay.active {
+            clip-path: circle(150% at 100% 0);
+        }
+        #menu-overlay[aria-hidden="true"] {
+            visibility: hidden;
+        }
+        #menu-overlay.active[aria-hidden="true"] {
+            visibility: visible;
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Scope scrollbar hiding to the horizontal gallery track only, so keyboard/mouse
+           users elsewhere on the page keep the normal browser scroll affordance. */
+        .horizontal-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+        .horizontal-scroll-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Respect users who've asked for reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-content {
+                animation: none;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Visible focus ring for keyboard users (buttons/links rely on default otherwise
+           being suppressed by some resets in the wild) */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #f4f4f4;
+            outline-offset: 3px;
+        }
+
+        /* Add device notch / status-bar clearance on top of the existing responsive
+           padding, without overriding Tailwind's px-*/py-* breakpoint classes. */
+        nav {
+            padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+        }
+        @media (min-width: 768px) {
+            nav {
+                padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
+            }
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 100;
+            background: #f4f4f4;
+            color: #050505;
+            padding: 12px 20px;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .skip-link:focus {
+            left: 1rem;
+            top: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+    <a href="#home" class="skip-link">Skip to content</a>
+
+    <!-- Initial Loader -->
+    <div id="loader" class="fixed inset-0 bg-dark z-[100] flex items-center justify-center" aria-hidden="true">
+        <div class="overflow-hidden px-4 text-center">
+            <h1 class="text-2xl sm:text-3xl md:text-5xl font-serif italic text-white loader-text translate-y-full">The Unscripted Stories</h1>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 left-0 px-5 sm:px-8 md:px-12 py-4 md:py-6 flex justify-between items-center z-50 transition-all duration-300 backdrop-blur-md bg-black/40 border-b border-white/5" aria-label="Primary">
+        <a href="#home" class="z-50 flex items-center gap-3">
+            <img src="image_8c244a.png" alt="The Unscripted Stories logo" class="logo-img h-7 sm:h-8 md:h-10 w-auto hover:opacity-80 transition-opacity" width="160" height="40">
+            <span class="hidden sm:inline-block font-display tracking-widest text-xs uppercase text-white/80">The Unscripted Stories</span>
+        </a>
+
+        <!-- Desktop Quick Navigation -->
+        <div class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-[0.25em] text-white/70 font-sans font-medium">
+            <a href="#featured" class="hover:text-white transition-colors duration-200">Featured</a>
+            <a href="#work" class="hover:text-white transition-colors duration-200">Archives</a>
+            <a href="#director" class="hover:text-white transition-colors duration-200">Vision</a>
+            <a href="#method" class="hover:text-white transition-colors duration-200">Method</a>
+            <a href="#investment" class="hover:text-white transition-colors duration-200">Investment</a>
+            <a href="#contact" class="hover:text-white transition-colors duration-200 border border-white/20 px-4 py-2 rounded-full hover:border-white">Inquire</a>
+        </div>
+
+        <!-- Menu Toggle Button -->
+        <button id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu-overlay" class="z-50 text-white flex items-center gap-3 group focus:outline-none p-2 rounded-lg hover:bg-white/5 transition-colors">
+            <span class="text-[11px] tracking-widest uppercase text-white/70 group-hover:text-white transition-colors font-sans hidden sm:inline">Menu</span>
+            <div class="flex flex-col gap-1.5 justify-center items-end" aria-hidden="true">
+                <span class="w-6 h-[1.5px] bg-white block transition-all duration-300 group-hover:w-7"></span>
+                <span class="w-4 h-[1.5px] bg-white block transition-all duration-300 group-hover:w-7"></span>
+            </div>
+        </button>
+    </nav>
+
+    <!-- Fullscreen Menu Overlay -->
+    <div id="menu-overlay" class="fixed inset-0 bg-[#111]/95 backdrop-blur-xl z-40 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+        <ul class="text-center space-y-4 md:space-y-6">
+            <li class="overflow-hidden"><a href="#home" class="menu-link block text-3xl sm:text-5xl md:text-6xl font-display uppercase tracking-widest text-white/70 hover:text-white transition-colors translate-y-full">Home</a></li>
+            <li class="overflow-hidden"><a href="#featured" class="menu-link block text-3xl sm:text-5xl md:text-6xl font-display uppercase tracking-widest text-white/70 hover:text-white transition-colors translate-y-full">Featured</a></li>
+            <li class="overflow-hidden"><a href="#work" class="menu-link block text-3xl sm:text-5xl md:text-6xl font-display uppercase tracking-widest text-white/70 hover:text-white transition-colors translate-y-full">Archives</a></li>
+            <li class="overflow-hidden"><a href="#director" class="menu-link block text-3xl sm:text-5xl md:text-6xl font-display uppercase tracking-widest text-white/70 hover:text-white transition-colors translate-y-full">Director</a></li>
+            <li class="overflow-hidden"><a href="#method" class="menu-link block text-3xl sm:text-5xl md:text-6xl font-display uppercase tracking-widest text-white/70 hover:text-white transition-colors translate-y-full">Method</a></li>
+            <li class="overflow-hidden"><a href="#investment" class="menu-link block text-3xl sm:text-5xl md:text-6xl font-display uppercase tracking-widest text-white/70 hover:text-white transition-colors translate-y-full">Investment</a></li>
+            <li class="overflow-hidden"><a href="#faq" class="menu-link block text-3xl sm:text-5xl md:text-6xl font-display uppercase tracking-widest text-white/70 hover:text-white transition-colors translate-y-full">FAQ</a></li>
+            <li class="overflow-hidden"><a href="#contact" class="menu-link block text-3xl sm:text-5xl md:text-6xl font-display uppercase tracking-widest text-white/70 hover:text-white transition-colors translate-y-full">Contact</a></li>
+        </ul>
+    </div>
+
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- Hero Section -->
+            <section id="home" class="min-h-screen w-full relative flex flex-col justify-between px-6 sm:px-10 md:px-16 py-12 overflow-hidden pt-28 sm:pt-36">
+                <!-- Background Image -->
+                <div class="absolute inset-0 w-full h-full z-0 pointer-events-none">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+                         alt=""
+                         role="presentation"
+                         class="w-full h-full object-cover filter grayscale opacity-35 scale-105"
+                         data-speed="0.5"
+                         width="2000" height="1333"
+                         fetchpriority="high">
+                </div>
+
+                <div class="z-10 w-full max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-start lg:items-end h-full pb-16 md:pb-20 gap-10">
+                    <div class="w-full lg:w-1/2 overflow-hidden">
+                        <h1 class="hero-title text-4xl sm:text-6xl lg:text-7xl leading-tight font-serif italic text-white tracking-wide">
+                            The Unscripted<br>Stories
+                        </h1>
+                    </div>
+
+                    <div class="w-full lg:w-2/5">
+                        <p class="hero-fade text-base sm:text-lg md:text-xl font-light text-white/70 leading-relaxed mb-6">
+                            Wedding films and photographs with a calm, cinematic feel. Made for couples who want the day remembered honestly, without rushing the feeling.
+                        </p>
+                        <p class="hero-fade text-base sm:text-lg md:text-xl font-light text-white leading-relaxed">
+                            Let the day move around you.<br>
+                            The camera waits while people cross rooms, families gather, and small gestures become the photographs you remember first.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Scroll Indicator -->
+                <div class="absolute bottom-8 left-6 sm:left-10 md:left-16 text-white/50 text-xs tracking-[0.3em] uppercase flex items-center gap-4">
+                    <div class="w-10 md:w-12 h-[1px] bg-white/30 overflow-hidden relative">
+                        <div class="w-full h-full bg-white scroll-line absolute left-0 top-0 origin-left"></div>
+                    </div>
+                    <span class="hero-fade">Scroll</span>
+                </div>
+            </section>
+
+            <!-- Philosophy / Text Reveal Section -->
+            <section id="philosophy" class="py-20 md:py-28 px-6 sm:px-10 md:px-16 flex flex-col justify-center bg-dark relative border-t border-white/10">
+                <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+                    <div class="md:col-span-4">
+                        <h2 class="text-xs tracking-[0.3em] uppercase text-white/70 mb-4">The philosophy</h2>
+                    </div>
+                    <div class="md:col-span-8">
+                        <h3 class="reveal-text text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif italic leading-tight mb-6 md:mb-8">
+                            Real moments. Clean frames. No forced drama.
+                        </h3>
+                        <p class="text-lg sm:text-xl md:text-2xl text-white/70 font-light max-w-3xl leading-relaxed">
+                            We watch first, direct lightly, and keep only what still feels true the next day.
+                        </p>
+                        <p class="text-xl sm:text-2xl md:text-3xl text-white mt-8 md:mt-12 font-display uppercase tracking-widest">
+                            Less posing. More presence.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marquee Divider -->
+            <div class="w-full py-4 md:py-6 border-y border-white/10 bg-[#0a0a0a] overflow-hidden" aria-hidden="true">
+                <div class="marquee-container">
+                    <div class="marquee-content text-2xl sm:text-3xl md:text-5xl font-serif italic text-white/30 px-4">
+                        Timeless is not pretty. It is precise. &bull; Timeless is not pretty. It is precise. &bull; Timeless is not pretty. It is precise. &bull; Timeless is not pretty. It is precise. &bull;
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Stories Section -->
+            <section id="featured" class="py-20 md:py-28 px-6 sm:px-10 md:px-16 bg-[#0a0a0a]">
+                <div class="max-w-7xl mx-auto">
+                    <h2 class="text-xs tracking-[0.3em] uppercase text-white/70 mb-12 md:mb-16">Selected Narratives</h2>
+
+                    <div class="flex flex-col gap-20 md:gap-28">
+                        <!-- Feature 1 -->
+                        <div class="feature-block flex flex-col md:flex-row gap-8 md:gap-16 items-center">
+                            <div class="w-full md:w-3/5 overflow-hidden group">
+                                <div class="hover-img-wrapper h-[40vh] sm:h-[50vh] md:h-[70vh] w-full rounded-sm" tabindex="0">
+                                    <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Bride and groom walking through a sunlit Tuscan villa courtyard before the ceremony" class="w-full h-full object-cover" width="2000" height="1333" loading="lazy" decoding="async">
+                                </div>
+                            </div>
+                            <div class="w-full md:w-2/5 feature-text-reveal">
+                                <h3 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif italic mb-3">A Quiet Morning in Tuscany</h3>
+                                <p class="text-white/70 text-base sm:text-lg font-light mb-4 sm:mb-6">Villa Cetinale, Italy</p>
+                                <p class="text-white/80 font-light leading-relaxed mb-6 text-sm sm:text-base">
+                                    There is a specific quality of light in the early hours before the rush begins. We documented the slow preparation, the whispered conversations, and the stillness of the architecture before it was filled with celebration.
+                                </p>
+                                <a href="#work" class="inline-block text-xs tracking-widest uppercase border-b border-white pb-1 hover:text-white/70 hover:border-white/50 transition-colors">View Film</a>
+                            </div>
+                        </div>
+
+                        <!-- Feature 2 (Reversed) -->
+                        <div class="feature-block flex flex-col md:flex-row-reverse gap-8 md:gap-16 items-center">
+                            <div class="w-full md:w-3/5 overflow-hidden group">
+                                <div class="hover-img-wrapper h-[40vh] sm:h-[50vh] md:h-[70vh] w-full rounded-sm" tabindex="0">
+                                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Guests dancing at a dimly lit New York City wedding afterparty, shot in black and white" class="w-full h-full object-cover" width="2000" height="1333" loading="lazy" decoding="async">
+                                </div>
+                            </div>
+                            <div class="w-full md:w-2/5 feature-text-reveal md:text-right">
+                                <h3 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif italic mb-3">The Afterparty Shadows</h3>
+                                <p class="text-white/70 text-base sm:text-lg font-light mb-4 sm:mb-6">New York City</p>
+                                <p class="text-white/80 font-light leading-relaxed mb-6 text-sm sm:text-base">
+                                    When the formalities dissolve, the real movement begins. Captured entirely on high-speed black and white film, focusing on rhythm, proximity, and the blur of motion.
+                                </p>
+                                <a href="#work" class="inline-block text-xs tracking-widest uppercase border-b border-white pb-1 hover:text-white/70 hover:border-white/50 transition-colors">View Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Horizontal Scroll Gallery (Work) -->
+            <section id="work" class="bg-[#111] py-16 md:py-24 relative overflow-hidden" aria-label="Project archive">
+                <div class="px-6 sm:px-10 md:px-16 mb-8 md:mb-12 flex justify-between items-end">
+                    <div>
+                        <h2 class="text-xs tracking-[0.3em] uppercase text-white/70 mb-3">Moving archive</h2>
+                        <h3 class="text-2xl sm:text-3xl md:text-5xl font-serif italic">Fragments that feel found,<br>not arranged.</h3>
+                    </div>
+                    <a href="#contact" class="hidden md:inline-block text-xs tracking-widest uppercase border-b border-white pb-1 hover:text-white/70 hover:border-white/50 transition-colors">Open archive</a>
+                </div>
+
+                <!-- The container that gets pinned -->
+                <div class="horizontal-scroll-container h-[50vh] sm:h-[60vh] md:h-[70vh] w-full flex items-center">
+                    <!-- The track that moves left -->
+                    <div class="horizontal-scroll-track flex gap-6 md:gap-12 px-6 sm:px-10 md:px-16 h-full w-max">
+
+                        <!-- Project 1 -->
+                        <div class="project-item group h-full w-[80vw] sm:w-[55vw] md:w-[42vw] flex-shrink-0 relative">
+                            <div class="hover-img-wrapper w-full h-full relative overflow-hidden rounded-sm" tabindex="0">
+                                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Wedding ceremony under string lights at dusk" class="w-full h-full object-cover" width="1600" height="1067" loading="lazy" decoding="async">
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="project-item group h-full w-[80vw] sm:w-[45vw] md:w-[32vw] flex-shrink-0 relative">
+                            <div class="hover-img-wrapper w-full h-full relative overflow-hidden rounded-sm" tabindex="0">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Editorial portrait of a couple in natural light" class="w-full h-full object-cover" width="1600" height="1067" loading="lazy" decoding="async">
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        </div>
+
+                        <!-- Project 3 -->
+                        <div class="project-item group h-full w-[80vw] sm:w-[55vw] md:w-[42vw] flex-shrink-0 relative">
+                            <div class="hover-img-wrapper w-full h-full relative overflow-hidden rounded-sm" tabindex="0">
+                                <img src="https://images.unsplash.com/photo-1605808360022-777ee13a2d04?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cinematic still of a wedding reception hall" class="w-full h-full object-cover" width="1000" height="667" loading="lazy" decoding="async">
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        </div>
+
+                        <!-- Project 4 -->
+                        <div class="project-item group h-full w-[80vw] sm:w-[40vw] md:w-[28vw] flex-shrink-0 relative">
+                            <div class="hover-img-wrapper w-full h-full relative overflow-hidden rounded-sm" tabindex="0">
+                                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Studio portrait session in soft window light" class="w-full h-full object-cover" width="1600" height="1067" loading="lazy" decoding="async">
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        </div>
+
+                        <!-- Project 5 -->
+                        <div class="project-item group h-full w-[80vw] sm:w-[60vw] md:w-[45vw] flex-shrink-0 relative">
+                            <div class="hover-img-wrapper w-full h-full relative overflow-hidden rounded-sm" tabindex="0">
+                                <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Couple's portrait against a sunset backdrop" class="w-full h-full object-cover" width="1600" height="1067" loading="lazy" decoding="async">
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        </div>
+
+                        <!-- Project 6 -->
+                        <div class="project-item group h-full w-[80vw] sm:w-[45vw] md:w-[35vw] flex-shrink-0 relative">
+                            <div class="hover-img-wrapper w-full h-full relative overflow-hidden rounded-sm" tabindex="0">
+                                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Close-up detail shot of wedding rings and stationery" class="w-full h-full object-cover" width="1600" height="1067" loading="lazy" decoding="async">
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        </div>
+
+                        <!-- Project 7 -->
+                        <div class="project-item group h-full w-[80vw] sm:w-[35vw] md:w-[25vw] flex-shrink-0 relative">
+                            <div class="hover-img-wrapper w-full h-full relative overflow-hidden rounded-sm" tabindex="0">
+                                <img src="https://images.unsplash.com/photo-1541250848049-b4f7141fca3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Guests celebrating during a wedding reception" class="w-full h-full object-cover" width="1000" height="667" loading="lazy" decoding="async">
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        </div>
+
+                        <!-- Project 8 -->
+                        <div class="project-item group h-full w-[80vw] sm:w-[50vw] md:w-[40vw] flex-shrink-0 relative pr-6 sm:pr-10 md:pr-16">
+                            <div class="hover-img-wrapper w-full h-full relative overflow-hidden rounded-sm" tabindex="0">
+                                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Architectural detail of a wedding venue exterior" class="w-full h-full object-cover" width="2000" height="1333" loading="lazy" decoding="async">
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="px-6 mt-6 md:hidden">
+                     <a href="#contact" class="inline-block text-xs tracking-widest uppercase border-b border-white pb-1 hover:text-white/70 transition-colors">Open archive</a>
+                </div>
+            </section>
+
+            <!-- Director / About Section -->
+            <section id="director" class="pt-8 md:pt-14 pb-20 md:pb-28 px-6 sm:px-10 md:px-16 bg-[#050505] border-t border-white/5">
+                <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-10 md:gap-14 items-center">
+                    <div class="w-full lg:w-1/2 relative flex justify-center">
+                        <div class="director-photo aspect-[3/4] w-full max-w-sm md:max-w-md overflow-hidden rounded-sm filter grayscale transition-all duration-1000 shadow-2xl" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1554046920-90dcac824bd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Portrait of the studio's director and photographer" class="w-full h-full object-cover scale-105" data-speed="0.9" width="1000" height="1333" loading="lazy" decoding="async">
+                        </div>
+                        <div class="absolute -bottom-6 -right-2 md:right-4 w-32 h-32 md:w-40 md:h-40 border border-white/20 rounded-full backdrop-blur-sm bg-black/40" aria-hidden="true"></div>
+                    </div>
+                    <div class="w-full lg:w-1/2 lg:pl-6">
+                        <h2 class="text-xs tracking-[0.3em] uppercase text-white/70 mb-4 md:mb-6">The Vision</h2>
+                        <h3 class="text-3xl sm:text-4xl md:text-5xl font-serif italic mb-6 md:mb-8 leading-tight">
+                            I don't stage moments.<br>I anticipate them.
+                        </h3>
+                        <div class="space-y-4 md:space-y-6 text-white/70 text-base sm:text-lg font-light leading-relaxed">
+                            <p>
+                                Coming from a background in documentary filmmaking, my approach to wedding and event cinematography is strictly observational. I am fascinated by the in-between spaces—the nervous energy before a ceremony, the exhausted joy at the end of the night.
+                            </p>
+                            <p>
+                                The Unscripted Stories was founded on the belief that authenticity cannot be directed. It must be witnessed. We use minimal gear, rely on available light, and remain unseen, allowing you to actually experience your day rather than perform for a camera.
+                            </p>
+                        </div>
+                        <img src="image_8c244a.png" alt="The Unscripted Stories signature mark" class="h-8 md:h-10 mt-8 opacity-60 logo-img" width="120" height="32" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Praise Section -->
+            <section class="py-20 md:py-28 px-6 sm:px-10 md:px-16 bg-[#0a0a0a] border-t border-white/10" aria-label="Client testimonials">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-xs tracking-[0.3em] uppercase text-white/70 mb-10 md:mb-14 text-center">Echoes</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 lg:gap-20">
+                        <blockquote class="text-center md:text-left">
+                            <svg class="w-8 h-8 md:w-10 md:h-10 mb-4 mx-auto md:mx-0 text-white/20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z" />
+                            </svg>
+                            <p class="text-lg sm:text-xl md:text-2xl font-serif italic text-white leading-relaxed mb-5">
+                                "Watching the film felt like remembering a dream. They didn't just capture how the day looked, they captured exactly how it felt. Utterly invisible on the day, profoundly impactful in the result."
+                            </p>
+                            <footer class="text-xs tracking-[0.2em] uppercase text-white/70">&mdash; E &amp; J, Lake Como</footer>
+                        </blockquote>
+
+                        <blockquote class="text-center md:text-left">
+                            <svg class="w-8 h-8 md:w-10 md:h-10 mb-4 mx-auto md:mx-0 text-white/20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z" />
+                            </svg>
+                            <p class="text-lg sm:text-xl md:text-2xl font-serif italic text-white leading-relaxed mb-5">
+                                "We forgot the camera was even there by the second hour. Months later, the film still surprises us — small looks we didn't know we gave each other, caught without a single pose."
+                            </p>
+                            <footer class="text-xs tracking-[0.2em] uppercase text-white/70">&mdash; M &amp; A, Provence</footer>
+                        </blockquote>
+
+                        <blockquote class="text-center md:text-left">
+                            <svg class="w-8 h-8 md:w-10 md:h-10 mb-4 mx-auto md:mx-0 text-white/20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z" />
+                            </svg>
+                            <p class="text-lg sm:text-xl md:text-2xl font-serif italic text-white leading-relaxed mb-5">
+                                "Our families are not photogenic people by their own admission, and every single frame still feels like us. No stiff lineups, no forced laughter. Just the day, actually happening."
+                            </p>
+                            <footer class="text-xs tracking-[0.2em] uppercase text-white/70">&mdash; R &amp; S, Rajasthan</footer>
+                        </blockquote>
+
+                        <blockquote class="text-center md:text-left">
+                            <svg class="w-8 h-8 md:w-10 md:h-10 mb-4 mx-auto md:mx-0 text-white/20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z" />
+                            </svg>
+                            <p class="text-lg sm:text-xl md:text-2xl font-serif italic text-white leading-relaxed mb-5">
+                                "They gave us a full day back. No stopping every ten minutes to reset a shot — we actually got to be at our own wedding. The gallery still shocked us with what it caught."
+                            </p>
+                            <footer class="text-xs tracking-[0.2em] uppercase text-white/70">&mdash; L &amp; K, Lake Como</footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Investment / Packages Section -->
+            <section id="investment" class="py-20 md:py-28 px-6 sm:px-10 md:px-16 bg-dark border-t border-white/10">
+                <div class="max-w-7xl mx-auto">
+                    <div class="max-w-2xl mb-14 md:mb-20">
+                        <h2 class="text-xs tracking-[0.3em] uppercase text-white/70 mb-4">The investment</h2>
+                        <h3 class="text-2xl sm:text-3xl md:text-5xl font-serif italic leading-tight">Three ways to work together, all built around the same eye.</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+                        <div class="border border-white/10 rounded-sm p-6 sm:p-8 flex flex-col">
+                            <span class="text-xs tracking-[0.3em] uppercase text-white/50 mb-4">Elopement &amp; Intimate</span>
+                            <h4 class="text-2xl sm:text-3xl font-serif italic mb-4">From &#8377;85,000</h4>
+                            <p class="text-white/70 font-light leading-relaxed mb-6 text-sm sm:text-base flex-grow">
+                                For ceremonies under 30 guests. Half-day coverage, single shooter, a short edited film and a curated stills gallery.
+                            </p>
+                            <a href="#contact" class="inline-block text-xs tracking-widest uppercase border-b border-white pb-1 hover:text-white/70 hover:border-white/50 transition-colors self-start">Inquire</a>
+                        </div>
+
+                        <div class="border border-white/30 rounded-sm p-6 sm:p-8 flex flex-col bg-white/[0.03]">
+                            <span class="text-xs tracking-[0.3em] uppercase text-white/50 mb-4">Full Day</span>
+                            <h4 class="text-2xl sm:text-3xl font-serif italic mb-4">From &#8377;2,10,000</h4>
+                            <p class="text-white/70 font-light leading-relaxed mb-6 text-sm sm:text-base flex-grow">
+                                Full-day observational coverage from preparation to the last dance. Two shooters, a full-length film, highlight edit, and complete stills archive.
+                            </p>
+                            <a href="#contact" class="inline-block text-xs tracking-widest uppercase border-b border-white pb-1 hover:text-white/70 hover:border-white/50 transition-colors self-start">Inquire</a>
+                        </div>
+
+                        <div class="border border-white/10 rounded-sm p-6 sm:p-8 flex flex-col">
+                            <span class="text-xs tracking-[0.3em] uppercase text-white/50 mb-4">Destination &amp; Multi-Day</span>
+                            <h4 class="text-2xl sm:text-3xl font-serif italic mb-4">Custom quote</h4>
+                            <p class="text-white/70 font-light leading-relaxed mb-6 text-sm sm:text-base flex-grow">
+                                Multi-event weddings, travel, and destination coverage across several days. Scoped individually around your schedule and locations.
+                            </p>
+                            <a href="#contact" class="inline-block text-xs tracking-widest uppercase border-b border-white pb-1 hover:text-white/70 hover:border-white/50 transition-colors self-start">Inquire</a>
+                        </div>
+                    </div>
+                    <p class="text-white/50 text-xs sm:text-sm font-light mt-8 md:mt-10 max-w-2xl">
+                        Figures are starting estimates and vary by location, season, and coverage length. Every quote is confirmed in writing before booking.
+                    </p>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section id="faq" class="py-20 md:py-28 px-6 sm:px-10 md:px-16 bg-[#0a0a0a] border-t border-white/10">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-xs tracking-[0.3em] uppercase text-white/70 mb-10 md:mb-14">Questions, answered plainly</h2>
+
+                    <div class="space-y-0 divide-y divide-white/10">
+                        <details class="group py-6">
+                            <summary class="flex items-center justify-between cursor-pointer list-none">
+                                <span class="text-lg sm:text-xl md:text-2xl font-serif italic pr-6">How far in advance should we book?</span>
+                                <span class="text-white/50 text-2xl leading-none flex-shrink-0 transition-transform group-open:rotate-45">+</span>
+                            </summary>
+                            <p class="text-white/70 font-light leading-relaxed mt-4 text-sm sm:text-base max-w-2xl">
+                                Most couples book 6&ndash;12 months ahead, especially for peak season and destination weddings. If your date is sooner, reach out anyway &mdash; availability sometimes opens up.
+                            </p>
+                        </details>
+
+                        <details class="group py-6">
+                            <summary class="flex items-center justify-between cursor-pointer list-none">
+                                <span class="text-lg sm:text-xl md:text-2xl font-serif italic pr-6">Do you travel for destination weddings?</span>
+                                <span class="text-white/50 text-2xl leading-none flex-shrink-0 transition-transform group-open:rotate-45">+</span>
+                            </summary>
+                            <p class="text-white/70 font-light leading-relaxed mt-4 text-sm sm:text-base max-w-2xl">
+                                Yes. Travel and accommodation are quoted separately from the coverage fee, and scoped once we know your location and dates.
+                            </p>
+                        </details>
+
+                        <details class="group py-6">
+                            <summary class="flex items-center justify-between cursor-pointer list-none">
+                                <span class="text-lg sm:text-xl md:text-2xl font-serif italic pr-6">How long until we receive the film and gallery?</span>
+                                <span class="text-white/50 text-2xl leading-none flex-shrink-0 transition-transform group-open:rotate-45">+</span>
+                            </summary>
+                            <p class="text-white/70 font-light leading-relaxed mt-4 text-sm sm:text-base max-w-2xl">
+                                A short teaser typically arrives within a week. The full film and edited stills gallery follow within 8&ndash;10 weeks, depending on the season.
+                            </p>
+                        </details>
+
+                        <details class="group py-6">
+                            <summary class="flex items-center justify-between cursor-pointer list-none">
+                                <span class="text-lg sm:text-xl md:text-2xl font-serif italic pr-6">Can we request specific shots or moments?</span>
+                                <span class="text-white/50 text-2xl leading-none flex-shrink-0 transition-transform group-open:rotate-45">+</span>
+                            </summary>
+                            <p class="text-white/70 font-light leading-relaxed mt-4 text-sm sm:text-base max-w-2xl">
+                                Always. A short must-have list is part of every planning call. Outside of that list, we keep the day observational rather than directed.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Approach and Process Section -->
+            <section id="method" class="py-20 md:py-28 px-6 sm:px-10 md:px-16 bg-dark border-t border-white/10">
+                <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-24">
+                    <div class="w-full lg:w-1/3">
+                        <h2 class="text-xs tracking-[0.3em] uppercase text-white/70 mb-4">Approach and process</h2>
+                        <h3 class="text-2xl sm:text-3xl md:text-5xl font-serif italic mb-6">Quiet observation,<br>then a deliberate cut.</h3>
+                        <p class="text-white/70 leading-relaxed text-base sm:text-lg font-light mb-8">
+                            The camera does not chase everything. It waits for the frame to become useful: shoulders relaxing, families drifting, light falling across a wall, the ceremony turning into something stranger than the schedule.
+                        </p>
+                        <a href="#contact" class="inline-block text-xs tracking-widest uppercase border-b border-white pb-1 hover:text-white/70 hover:border-white/50 transition-colors">Discuss your day</a>
+                    </div>
+                    <div class="w-full lg:w-2/3 space-y-8 md:space-y-12">
+                        <!-- Step 1 -->
+                        <div class="service-item flex gap-4 sm:gap-8 md:gap-12 opacity-0 translate-y-10 border-b border-white/10 pb-8 md:pb-12">
+                            <span class="text-xl sm:text-2xl md:text-4xl font-display text-white/70 w-10">01</span>
+                            <div>
+                                <h4 class="text-xl sm:text-2xl md:text-3xl font-serif italic text-white">Scout the room before it performs.</h4>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="service-item flex gap-4 sm:gap-8 md:gap-12 opacity-0 translate-y-10 border-b border-white/10 pb-8 md:pb-12">
+                            <span class="text-xl sm:text-2xl md:text-4xl font-display text-white/70 w-10">02</span>
+                            <div>
+                                <h4 class="text-xl sm:text-2xl md:text-3xl font-serif italic text-white">Let people move before directing them.</h4>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="service-item flex gap-4 sm:gap-8 md:gap-12 opacity-0 translate-y-10 border-b border-white/10 pb-8 md:pb-12">
+                            <span class="text-xl sm:text-2xl md:text-4xl font-display text-white/70 w-10">03</span>
+                            <div>
+                                <h4 class="text-xl sm:text-2xl md:text-3xl font-serif italic text-white">Cut for silence, pressure, and aftershock.</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer / Contact -->
+            <section id="contact" class="bg-[#0a0a0a] pt-20 md:pt-28 pb-12 px-6 sm:px-10 md:px-16 border-t border-white/10">
+                <div class="max-w-7xl mx-auto w-full">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 mb-16 md:mb-20">
+                        <div>
+                            <h2 class="text-xs tracking-[0.3em] uppercase text-white/70 mb-4 md:mb-6">Commissions</h2>
+                            <h3 class="text-3xl sm:text-4xl md:text-6xl font-serif italic leading-tight mb-6 md:mb-8">
+                                Tell me where the day begins.<br>I'll look for what it becomes.
+                            </h3>
+                            <p class="text-white/70 text-base sm:text-lg font-light max-w-md mb-8 md:mb-10">
+                                Share the date, the place, and the feeling you want to keep. Available for wedding films, stills, and hybrid visual archives.
+                            </p>
+                            <a href="mailto:hello@theunscriptedstories.com" class="inline-block text-xs sm:text-sm tracking-widest uppercase border border-white/30 px-6 sm:px-8 py-3.5 sm:py-4 hover:bg-white hover:text-black transition-colors duration-300">
+                                Start an inquiry
+                            </a>
+                        </div>
+                        <div class="flex flex-col justify-end md:items-end space-y-3 sm:space-y-4 text-left md:text-right">
+                             <a href="#work" class="text-xl sm:text-2xl md:text-4xl font-serif italic hover:text-white/70 transition-colors block">Films</a>
+                             <a href="#work" class="text-xl sm:text-2xl md:text-4xl font-serif italic hover:text-white/70 transition-colors block">Stills</a>
+                             <a href="#work" class="text-xl sm:text-2xl md:text-4xl font-serif italic hover:text-white/70 transition-colors block">Archive</a>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row justify-between items-center text-xs tracking-widest font-sans uppercase text-white/70 gap-4 border-t border-white/10 pt-10">
+                        <p>&copy; 2026 The Unscripted Stories.</p>
+                        <div class="flex gap-6 sm:gap-8">
+                            <!-- TODO: replace with real profile URLs before launch -->
+                            <a href="https://www.instagram.com/theunscriptedstories" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a>
+                            <a href="https://wa.me/00000000000" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // --- 1. Initialize Lenis (Smooth Scrolling) ---
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: !prefersReducedMotion,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        // Integrate Lenis with GSAP ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update);
+
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // --- 2. Initial Loader & Hero Animations ---
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+
+            // Loader text up
+            tl.to('.loader-text', {
+                y: 0,
+                duration: 0.9,
+                ease: "power4.out"
+            })
+            // Hide loader
+            .to('#loader', {
+                yPercent: -100,
+                duration: 1,
+                ease: "expo.inOut",
+                delay: 0.4,
+                onComplete: () => {
+                    document.getElementById('loader').style.display = 'none';
+                }
+            })
+            // Animate Hero titles
+            .from('.hero-title', {
+                y: 20,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power4.out"
+            }, "-=0.5")
+            // Fade in secondary hero elements
+            .from('.hero-fade', {
+                opacity: 0,
+                y: 20,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power2.out"
+            }, "-=0.8")
+            // Scroll line animation
+            .fromTo('.scroll-line',
+                { scaleX: 0 },
+                { scaleX: 1, duration: 1.5, repeat: -1, transformOrigin: "left", ease: "power2.inOut", yoyo: true }
+            , "-=1");
+        });
+
+        // --- 3. Menu Toggle ---
+        const menuBtn = document.getElementById('menu-toggle');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const menuLinks = document.querySelectorAll('.menu-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            menuBtn.setAttribute('aria-expanded', String(isMenuOpen));
+            menuBtn.setAttribute('aria-label', isMenuOpen ? 'Close navigation menu' : 'Open navigation menu');
+            menuOverlay.setAttribute('aria-hidden', String(!isMenuOpen));
+
+            if (isMenuOpen) {
+                menuOverlay.classList.add('active');
+                lenis.stop();
+
+                // Animate links in
+                gsap.to(menuLinks, {
+                    y: 0,
+                    duration: 0.7,
+                    stagger: 0.08,
+                    ease: "power4.out",
+                    delay: 0.2
+                });
+
+                // Animate toggle bars
+                const bars = menuBtn.querySelectorAll('span.block');
+                if (bars.length >= 2) {
+                    gsap.to(bars[0], { rotate: 45, y: 4, duration: 0.3 });
+                    gsap.to(bars[1], { rotate: -45, y: -4, duration: 0.3, width: '1.5rem' });
+                }
+
+                // Move focus into the menu for keyboard/screen-reader users
+                menuLinks[0] && menuLinks[0].focus();
+            } else {
+                menuOverlay.classList.remove('active');
+                lenis.start();
+
+                // Reset links
+                gsap.to(menuLinks, {
+                    y: '100%',
+                    duration: 0.3,
+                    ease: "power2.in"
+                });
+
+                // Reset toggle bars
+                const bars = menuBtn.querySelectorAll('span.block');
+                if (bars.length >= 2) {
+                    gsap.to(bars[0], { rotate: 0, y: 0, duration: 0.3 });
+                    gsap.to(bars[1], { rotate: 0, y: 0, duration: 0.3, width: '1rem' });
+                }
+
+                menuBtn.focus();
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Close on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isMenuOpen) {
+                toggleMenu();
+            }
+        });
+
+        // Simple focus trap while the menu is open
+        menuOverlay.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab' || !isMenuOpen) return;
+            const focusable = [menuBtn, ...menuLinks];
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                toggleMenu();
+                const targetId = link.getAttribute('href');
+                if(targetId && targetId.startsWith('#')) {
+                    setTimeout(() => {
+                        lenis.scrollTo(targetId, { offset: 0, duration: 1.3 });
+                    }, 500);
+                }
+            });
+        });
+
+        // --- 3b. Tap-to-reveal color for touch devices (mirrors the :hover effect) ---
+        document.querySelectorAll('.hover-img-wrapper, .director-photo').forEach(el => {
+            el.addEventListener('click', () => {
+                if (window.matchMedia('(hover: none)').matches) {
+                    el.classList.toggle('is-active');
+                }
+            });
+        });
+
+        // --- 4. Scroll Animations (ScrollTrigger) ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // A. Text Reveal
+        const splitText = (selector) => {
+            const element = document.querySelector(selector);
+            if (!element) return [];
+            const text = element.textContent;
+            element.setAttribute('aria-label', text);
+            element.innerHTML = text.split(' ').map(word =>
+                `<span class="inline-block">${word.split('').map(char => `<span class="inline-block opacity-20 transition-opacity duration-300" aria-hidden="true">${char}</span>`).join('')}</span>`
+            ).join(' ');
+            return element.querySelectorAll('span > span');
+        };
+
+        const chars = splitText('.reveal-text');
+        if (chars.length) {
+            if (prefersReducedMotion) {
+                gsap.set(chars, { opacity: 1 });
+            } else {
+                gsap.to(chars, {
+                    opacity: 1,
+                    stagger: 0.1,
+                    scrollTrigger: {
+                        trigger: '.reveal-text',
+                        start: 'top 85%',
+                        end: 'bottom 45%',
+                        scrub: 1,
+                    }
+                });
+            }
+        }
+
+        // B. Horizontal Scroll Section
+        const horizontalContainer = document.querySelector('.horizontal-scroll-container');
+        const horizontalTrack = document.querySelector('.horizontal-scroll-track');
+
+        if (horizontalTrack) {
+            let getScrollAmount = () => -(horizontalTrack.scrollWidth - window.innerWidth);
+
+            const tween = gsap.to(horizontalTrack, {
+                x: getScrollAmount,
+                ease: "none"
+            });
+
+            ScrollTrigger.create({
+                trigger: "#work",
+                start: "top top",
+                end: () => `+=${Math.max(0, -getScrollAmount())}`,
+                pin: true,
+                animation: tween,
+                scrub: 1,
+                invalidateOnRefresh: true
+            });
+        }
+
+        // C. Services Fade Up
+        gsap.utils.toArray('.service-item').forEach(item => {
+            gsap.to(item, {
+                y: 0,
+                opacity: 1,
+                duration: 0.9,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 85%",
+                }
+            });
+        });
+
+        // D. Featured Blocks Animation
+        gsap.utils.toArray('.feature-block').forEach(block => {
+            const img = block.querySelector('img');
+            const text = block.querySelector('.feature-text-reveal');
+
+            if (img && !prefersReducedMotion) {
+                gsap.fromTo(img,
+                    { yPercent: -8, scale: 1.08 },
+                    {
+                        yPercent: 8,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: block,
+                            start: "top bottom",
+                            end: "bottom top",
+                            scrub: true
+                        }
+                    }
+                );
+            }
+
+            if (text) {
+                gsap.from(text, {
+                    y: 40,
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: block,
+                        start: "top 80%"
+                    }
+                });
+            }
+        });
+
+        // E. Director Image Parallax
+        const directorImg = document.querySelector('#director img[data-speed]');
+        if (directorImg && !prefersReducedMotion) {
+            gsap.fromTo(directorImg,
+                { yPercent: -10 },
+                {
+                    yPercent: 10,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: '#director',
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                }
+            );
+        }
+    </script>
+</body>
+</html>
