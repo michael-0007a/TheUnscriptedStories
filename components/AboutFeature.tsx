@@ -1,10 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@/components/Icon";
-import { RevealWords } from "@/components/RevealWords";
-import { InkCursor } from "@/components/InkCursor";
 
-/** Full-bleed portrait behind a left text column, with words rising on scroll. */
+/** Full-bleed photograph with the words set over its dark side, the old site's mood kept. */
 export function AboutFeature({
   headingLevel,
   label,
@@ -24,41 +21,34 @@ export function AboutFeature({
   image: { src: string; alt: string };
   link?: { href: string; label: string };
 }) {
+  const Heading = headingLevel;
+  const isHero = headingLevel === "h1";
   return (
-    <section className="about-feature">
+    <section className={`about-feature${isHero ? " is-hero" : ""}`}>
       <div className="about-feature-media">
-        <div className="about-feature-frame">
-          {/* next/image "fill" needs a relative/absolute parent; the frame is sticky. */}
-          <div style={{ position: "absolute", inset: 0 }}>
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes="100vw"
-              loading={headingLevel === "h1" ? "eager" : "lazy"}
-            />
-          </div>
-          <InkCursor />
-        </div>
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes="100vw"
+          loading={isHero ? "eager" : "lazy"}
+          fetchPriority={isHero ? "high" : undefined}
+        />
       </div>
-      <div className="about-feature-body content-shell">
+      <div className="content-shell about-feature-body">
         <div className="about-feature-text">
-          <p className="about-label">{label}</p>
-          <RevealWords
-            as={headingLevel}
-            text={heading}
-            className="about-lead"
-          />
-          <RevealWords text={lead} className="about-lead about-lead-soft" />
-          <p className="about-label about-label-notes">{noteLabel}</p>
-          {notes.map((note) => (
-            <p key={note} className="about-note">
-              {note}
-            </p>
-          ))}
+          <p className="about-label">[{label}]</p>
+          <Heading className="about-lead">{heading}</Heading>
+          <p className="about-lead-soft">{lead}</p>
+          <div className="about-notes">
+            <h3 className="about-label">[{noteLabel}]</h3>
+            {notes.map((note) => (
+              <p key={note}>{note}</p>
+            ))}
+          </div>
           {link && (
             <Link className="text-link" href={link.href}>
-              {link.label} <Icon name="arrow-up-right" />
+              {link.label}
             </Link>
           )}
         </div>

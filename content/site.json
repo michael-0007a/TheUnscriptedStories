@@ -622,7 +622,7 @@
     },
     "eyebrow": "The heart behind the camera",
     "heading": "For the feeling.\nFor the story.",
-    "description": "The Unscripted Stories is built around a love of honest moments — the nervous excitement, the familiar faces, and the joy that never follows a schedule.",
+    "description": "The Unscripted Stories is built around a love of honest moments: the nervous excitement, the familiar faces, and the joy that never follows a schedule.",
     "description2": "We believe the best memories happen when you’re free to be yourself. So live your day. Be with your people. We’ll be there to see the story as it unfolds."
   },
   "testimonials": {
@@ -659,7 +659,7 @@
       {
         "id": "questions-1",
         "question": "How far in advance should we book?",
-        "answer": "Most couples book 6–12 months ahead, especially for peak season and destination weddings. If your date is sooner, reach out anyway — availability sometimes opens up.",
+        "answer": "Most couples book 6 to 12 months ahead, especially for peak season and destination weddings. If your date is sooner, reach out anyway. Availability sometimes opens up.",
         "className": "group py-6"
       },
       {
@@ -671,7 +671,7 @@
       {
         "id": "questions-3",
         "question": "How long until we receive the film and gallery?",
-        "answer": "A short teaser typically arrives within a week. The full film and edited stills gallery follow within 8–10 weeks, depending on the season.",
+        "answer": "A short teaser typically arrives within a week. The full film and edited stills gallery follow within 8 to 10 weeks, depending on the season.",
         "className": "group py-6"
       },
       {
@@ -763,8 +763,8 @@
   },
   "seo": {
     "title": "The Unscripted Stories | Cinematic Wedding Films & Photography",
-    "description": "The Unscripted Stories is a cinematic wedding film and photography studio. Observational, unscripted coverage of weddings and events — real moments, clean frames, no forced drama.",
-    "socialDescription": "Wedding films and photographs with a calm, cinematic feel — made for couples who want the day remembered honestly, without rushing the feeling.",
+    "description": "The Unscripted Stories is a cinematic wedding film and photography studio. Observational, unscripted coverage of weddings and events: real moments, clean frames, no forced drama.",
+    "socialDescription": "Wedding films and photographs with a calm, cinematic feel, made for couples who want the day remembered honestly, without rushing the feeling.",
     "url": "https://www.theunscriptedstories.com",
     "socialImage": "/images/DW6b3dLkbF3_1.jpg"
   }

@@ -3,21 +3,20 @@ import data from "@/content/site.json";
 import contact from "@/content/contact.json";
 import { Navigation } from "@/components/Navigation";
 import { SiteFooter } from "@/components/SiteFooter";
+import { BrandLogo } from "@/components/BrandLogo";
 import "./globals.css";
-import "./brand.css";
-import "./hero.css";
-import "./site.css";
-import "./motion.css";
-import "./refinements.css";
-import { BrandIntro } from "@/components/BrandIntro";
-import { Motion } from "@/components/Motion";
 import { ViewTransition } from "react";
-import { Allura, Poppins } from "next/font/google";
+import { Allura, Gloock, Hanken_Grotesk } from "next/font/google";
 
-const poppins = Poppins({
+const gloock = Gloock({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-poppins",
+  weight: "400",
+  variable: "--font-gloock",
+});
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  variable: "--font-hanken",
 });
 const allura = Allura({
   subsets: ["latin"],
@@ -49,7 +48,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#050505",
+  themeColor: "#100e0a",
 };
 
 export default function RootLayout({
@@ -71,10 +70,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${poppins.variable} ${allura.variable}`}
+      className={`${gloock.variable} ${hanken.variable} ${allura.variable}`}
     >
       <head>
+        {/* Before first paint: show the splash once per visit, never under reduced motion; any input skips it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(!sessionStorage.getItem("splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.dataset.splash="";sessionStorage.setItem("splash","1");var o=function(){delete d.dataset.splash};["pointerdown","keydown","wheel","touchstart"].forEach(function(e){addEventListener(e,o,{once:true,passive:true})});setTimeout(o,2200)}}catch(e){}`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -82,20 +88,20 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased selection:bg-brand selection:text-black">
-        <BrandIntro>
-          <a href="#main-content" className="skip-link">
-            Skip to content
-          </a>
-          <Navigation />
-          <main id="main-content" tabIndex={-1}>
-            <div id="smooth-content">
-              <ViewTransition default="page">{children}</ViewTransition>
-            </div>
-          </main>
-          <SiteFooter />
-          <Motion />
-        </BrandIntro>
+      <body>
+        <div className="brand-splash" aria-hidden="true">
+          <BrandLogo className="splash-logo" />
+        </div>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        <Navigation />
+        <main id="main-content" tabIndex={-1}>
+          <div id="smooth-content">
+            <ViewTransition default="page">{children}</ViewTransition>
+          </div>
+        </main>
+        <SiteFooter />
       </body>
     </html>
   );
