@@ -5,7 +5,11 @@
     "accent": "We notice the little things.",
     "caption": "The smallest gestures. The deepest feelings.",
     "description": "A hand held a little tighter. Your people laughing in the next room. The pause before everything begins. These are the details that make a wedding feel like yours.",
-    "detail": "Our approach starts with paying attention — getting to know what matters to you, then giving the day room to unfold."
+    "detail": "Our approach starts with paying attention — getting to know what matters to you, then giving the day room to unfold.",
+    "image": {
+      "src": "/images/Cv_zkddB-iG_2.jpg",
+      "alt": "Friends laughing as drinks are poured at a wedding celebration"
+    }
   },
   "experience": {
     "eyebrow": "From the first hello",

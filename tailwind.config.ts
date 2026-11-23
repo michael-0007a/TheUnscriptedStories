@@ -15,9 +15,9 @@ export default {
         brand: "#f4cd42",
       },
       fontFamily: {
-        sans: ["Poppins", "sans-serif"],
-        serif: ["Allura", "cursive"],
-        display: ["Poppins", "sans-serif"],
+        sans: ["var(--font-poppins)", "sans-serif"],
+        serif: ["var(--font-allura)", "cursive"],
+        display: ["var(--font-poppins)", "sans-serif"],
       },
     },
   },

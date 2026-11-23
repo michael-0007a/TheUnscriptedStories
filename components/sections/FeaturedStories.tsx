@@ -1,3 +1,4 @@
+import Image from "next/image";
 import data from "@/content/site.json";
 
 export function FeaturedStories() {
@@ -16,23 +17,23 @@ export function FeaturedStories() {
           {content.eyebrow}
         </h2>
         <div className={"flex flex-col gap-20 md:gap-28"}>
-          {content.stories.map((item) => (
+          {content.stories.map((item, i) => (
             <div id={item.id} className={item.className} key={item.id}>
               <div className={"w-full md:w-3/5 overflow-hidden group"}>
                 <div
                   className={
                     "hover-img-wrapper h-[40vh] sm:h-[50vh] md:h-[70vh] w-full rounded-sm"
                   }
-                  tabIndex={0}
                 >
-                  <img
+                  <Image
                     src={item.image.src}
                     alt={item.image.alt}
-                    className={"w-full h-full object-cover"}
-                    width={item.image.width}
-                    height={item.image.height}
-                    loading={"lazy"}
-                    decoding={"async"}
+                    className="w-full h-full object-cover"
+                    width={Number(item.image.width)}
+                    height={Number(item.image.height)}
+                    sizes="(min-width: 768px) 60vw, 100vw"
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : undefined}
                   />
                 </div>
               </div>

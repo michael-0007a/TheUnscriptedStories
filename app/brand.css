@@ -34,14 +34,6 @@ summary:focus-visible {
 .nav-brand {
   width: 132px;
 }
-.hero-brand {
-  width: min(100%, 360px);
-  margin: 34px 0 32px;
-}
-.signature-brand {
-  width: 210px;
-  margin-top: 28px;
-}
 .footer-brand {
   width: 260px;
   max-width: 100%;
@@ -86,7 +78,7 @@ nav a[href="/contact"] {
   gap: 22px;
   padding: 16px 22px;
   align-items: center;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.05em;
   transition:
     background 0.2s,
@@ -97,7 +89,7 @@ nav a[href="/contact"] {
   transform: translateY(-2px);
 }
 .text-link {
-  font-size: 11px;
+  font-size: 13px;
   display: inline-flex;
   gap: 12px;
   border-bottom: 1px solid #f4cd4277;
@@ -110,7 +102,7 @@ nav a[href="/contact"] {
 /* The same type, yellow details and botanical artwork run through every section. */
 #smooth-content section:not(#home) h2.uppercase {
   color: var(--brand);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.24em;
   line-height: 1.8;
 }
@@ -118,7 +110,7 @@ nav a[href="/contact"] {
   letter-spacing: -0.045em;
   line-height: 1.2;
 }
-#smooth-content section:not(#home) p {
+#smooth-content section:not(#home, .about-feature) p {
   line-height: 1.85;
 }
 #smooth-content section:not(#home) {
@@ -146,7 +138,7 @@ nav a[href="/contact"] {
 #method a {
   color: var(--brand);
   border-color: #f4cd4277;
-  font-size: 10px;
+  font-size: 12px;
 }
 .hover-img-wrapper img {
   filter: none;
@@ -156,18 +148,6 @@ nav a[href="/contact"] {
 }
 #work h3 {
   max-width: 600px;
-}
-#director {
-  padding-top: 100px;
-}
-#director .director-photo {
-  border: 1px solid #f4cd4244;
-}
-#director .rounded-full {
-  border-color: var(--brand);
-  width: 100px;
-  height: 100px;
-  background: url("/brand/botanical-bloom.svg") center / contain no-repeat;
 }
 section[aria-label="Client testimonials"] {
   position: relative;
@@ -189,7 +169,7 @@ section[aria-label="Client testimonials"] blockquote p {
 }
 section[aria-label="Client testimonials"] blockquote footer {
   color: var(--brand);
-  font-size: 10px;
+  font-size: 12px;
 }
 #faq details {
   border-color: #f4cd4229;
@@ -222,9 +202,6 @@ section[aria-label="Client testimonials"] blockquote footer {
   }
   #philosophy {
     padding-block: 70px;
-  }
-  #director {
-    padding-top: 70px;
   }
   .footer-brand {
     width: 220px;

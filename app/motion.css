@@ -35,7 +35,7 @@
   bottom: max(32px, env(safe-area-inset-bottom));
   right: clamp(24px, 5vw, 80px);
   padding: 12px;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #bbb;
@@ -70,25 +70,6 @@
 }
 [data-intro="ready"] .brand-splash {
   display: none;
-}
-.vine-stem {
-  stroke-dasharray: 1;
-  animation: stem-grow 1.65s cubic-bezier(0.3, 0, 0.5, 1) both;
-  animation-delay: var(--grow-delay);
-}
-.vine-leaf,
-.vine-flower,
-.vine-bud {
-  animation: botanical-unfold 1.25s cubic-bezier(0.2, 0.7, 0.25, 1) both;
-  animation-delay: var(--grow-delay);
-  transform-origin: 0 0;
-}
-.vine-dots {
-  animation: botanical-unfold 1s 2.4s both;
-}
-[data-intro="pending"] .growing-vine *,
-[data-intro="revealing"] .growing-vine * {
-  animation-play-state: paused;
 }
 @keyframes disc-arrive {
   from {
@@ -136,30 +117,10 @@
     transform: translateY(-2%);
   }
 }
-@keyframes stem-grow {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes botanical-unfold {
-  from {
-    opacity: 0;
-    transform: scale(0.025) rotate(-24deg);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(0);
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .brand-splash {
     display: none !important;
-  }
-  .growing-vine * {
-    animation: none !important;
   }
 }
 
@@ -169,15 +130,15 @@
 }
 .brand-splash .logo-letter {
   stroke-dasharray: 1;
-  animation: signature-ink var(--ink-duration) cubic-bezier(0.35, 0, 0.3, 1)
-    both;
-  animation-delay: var(--ink-delay);
+  animation: signature-ink calc(var(--ink-duration) * 0.6)
+    cubic-bezier(0.35, 0, 0.3, 1) both;
+  animation-delay: calc(var(--ink-delay) * 0.6);
 }
 .brand-splash .logo-top {
   animation: signature-label 0.6s 0.2s both;
 }
 .brand-splash .logo-bottom {
-  animation: signature-label 0.65s 2.8s both;
+  animation: signature-label 0.5s 1.4s both;
 }
 [data-intro="revealing"] .brand-splash {
   animation: signature-exit 0.5s ease both;
@@ -216,5 +177,144 @@
 @keyframes signature-exit {
   to {
     opacity: 0;
+  }
+}
+
+/* Entry, every page: wordmark draws over a counter. Inner pages then lift
+   the screen like a curtain. Home instead drops its photos into a pile
+   around the wordmark and spreads the pile into the grid (BrandIntro). */
+.brand-splash {
+  transition: background-color 0.35s ease;
+}
+.brand-splash::backdrop {
+  transition: background-color 0.35s ease;
+}
+.splash-count {
+  position: absolute;
+  left: clamp(24px, 5vw, 80px);
+  bottom: max(36px, env(safe-area-inset-bottom));
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: #d8d4ca;
+}
+[data-intro="revealing"] .brand-splash {
+  animation: splash-curtain 0.9s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+@keyframes splash-curtain {
+  to {
+    transform: translateY(-100%);
+  }
+}
+[data-entry="grid"]:is([data-intro="gathering"], [data-intro="revealing"])
+  .brand-splash {
+  background-color: transparent;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+[data-entry="grid"]:is([data-intro="gathering"], [data-intro="revealing"])
+  .brand-splash::backdrop {
+  background-color: transparent;
+}
+[data-entry="grid"]:is([data-intro="gathering"], [data-intro="revealing"])
+  .splash-skip {
+  pointer-events: auto;
+}
+[data-entry="grid"]:is([data-intro="gathering"], [data-intro="revealing"])
+  .splash-count {
+  opacity: 0;
+}
+[data-entry="grid"][data-intro="revealing"] .brand-splash {
+  animation: splash-fade 0.7s 0.25s ease both;
+}
+@keyframes splash-fade {
+  to {
+    opacity: 0;
+  }
+}
+/* The page behind the pile stays bare until the grid has formed. */
+[data-entry="grid"]:not([data-intro="ready"]) .mosaic-intro {
+  opacity: 0;
+}
+.mosaic-intro {
+  transition: opacity 0.8s ease;
+}
+[data-entry="grid"] .mosaic-hero {
+  overflow: hidden;
+}
+:is([data-intro="pending"], [data-intro="gathering"], [data-intro="revealing"])
+  nav[aria-label="Primary"] {
+  opacity: 0;
+}
+nav[aria-label="Primary"] {
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Motion.tsx: the nav steps aside while scrolling down, returns on the way up. */
+nav[aria-label="Primary"][data-hidden]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+/* Lenis smooth scrolling (its stylesheet isn't exported by the package). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Scroll reveals (Motion.tsx): held back only once JS has armed them. */
+.rv-wait {
+  opacity: 0;
+}
+
+/* Page changes cross-fade with a slight rise; nav and footer stay put. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: page-out 0.35s ease both;
+}
+::view-transition-new(.page) {
+  animation: page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.page),
+  ::view-transition-new(.page) {
+    animation: none;
+  }
+}
+
+/* FAQ answers slide open instead of snapping (browsers without support just open). */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      content-visibility 0.5s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
   }
 }

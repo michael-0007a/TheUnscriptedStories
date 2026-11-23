@@ -9,11 +9,6 @@ body {
   cursor: auto;
 }
 
-/* Logo treatment for dark background */
-.logo-img {
-  transition: opacity 0.3s ease;
-}
-
 /* Text Reveal Effect */
 .reveal-text span {
   color: #f4cd42;
@@ -33,16 +28,8 @@ body {
   filter: grayscale(100%);
 }
 .hover-img-wrapper:hover img,
-.hover-img-wrapper:focus-within img,
-.hover-img-wrapper.is-active img {
+.hover-img-wrapper:focus-within img {
   transform: scale(1.05);
-  filter: grayscale(0%);
-}
-
-/* Director portrait: same color-reveal on hover AND on tap/focus for touch + keyboard users */
-.director-photo:hover img,
-.director-photo:focus-within img,
-.director-photo.is-active img {
   filter: grayscale(0%);
 }
 

@@ -98,34 +98,14 @@ export function Navigation() {
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="menu-overlay"
-          className="z-50 text-white flex items-center gap-3 group p-2 rounded-lg hover:bg-white/5 transition-colors"
+          className="z-50 text-white flex xl:hidden items-center justify-center gap-3 group px-2.5 rounded-lg transition-colors"
         >
-          <span className="text-[11px] tracking-widest uppercase text-white/70 group-hover:text-white transition-colors font-sans hidden sm:inline">
+          <span className="text-xs tracking-widest uppercase text-white/70 group-hover:text-white transition-colors font-sans hidden sm:inline">
             Menu
           </span>
-          <span
-            className="flex flex-col gap-1.5 justify-center items-end"
-            aria-hidden="true"
-          >
-            <span
-              className="w-6 h-[1.5px] bg-white block transition-all duration-300 group-hover:w-7"
-              style={
-                open
-                  ? { transform: "translateY(4px) rotate(45deg)" }
-                  : undefined
-              }
-            />
-            <span
-              className="w-4 h-[1.5px] bg-white block transition-all duration-300 group-hover:w-7"
-              style={
-                open
-                  ? {
-                      transform: "translateY(-4px) rotate(-45deg)",
-                      width: "1.5rem",
-                    }
-                  : undefined
-              }
-            />
+          <span className="menu-icon" data-open={open} aria-hidden="true">
+            <span />
+            <span />
           </span>
         </button>
       </nav>
