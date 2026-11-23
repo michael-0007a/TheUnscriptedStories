@@ -9,11 +9,9 @@ export type Inquiry = {
   endDate: string;
   flexible: boolean;
   city: string;
-  venue: string;
   guests: string;
   events: string;
   budget: string;
-  referral: string;
   story: string;
 };
 
@@ -33,11 +31,9 @@ export function buildInquiryMessage(details: Inquiry, greeting: string) {
     `Coverage: ${details.service}`,
     `Date: ${details.flexible ? "Dates are flexible / not decided yet" : details.date}${!details.flexible && details.endDate ? ` to ${details.endDate}` : ""}`,
     `City / destination: ${value(details.city)}`,
-    details.venue && `Venue: ${value(details.venue)}`,
     details.guests && `Estimated guests: ${details.guests}`,
     details.events && `Events / days: ${value(details.events)}`,
     details.budget && `Budget: ${details.budget}`,
-    details.referral && `Found you through: ${value(details.referral)}`,
     "",
     "*A little about us*",
     value(details.story) || "We would love to talk through our plans with you.",

@@ -1,6 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
 import { Philosophy } from "@/components/sections/Philosophy";
-import { Marquee } from "@/components/sections/Marquee";
 import { Archive } from "@/components/sections/Archive";
 import { StoryPreview } from "@/components/StoryPreview";
 import {
@@ -13,12 +12,11 @@ export default function Home() {
     <>
       <Hero />
       <Philosophy />
-      <Marquee />
       <StoryPreview />
-      <HomeAbout />
       <HomeExperience />
-      <Archive preview />
+      <HomeAbout />
       <HomeQuestions />
+      <Archive preview />
     </>
   );
 }

@@ -69,67 +69,76 @@ export function Navigation() {
     button.current?.focus();
   }
 
+  const pages = navigation.links.filter(
+    (link) => link.href !== "/" && link.href !== "/contact",
+  );
+  const inquire = navigation.links.find((link) => link.href === "/contact")!;
   return (
     <>
-      <nav
-        className="fixed w-full top-0 left-0 px-5 sm:px-8 md:px-12 py-4 md:py-6 flex justify-between items-center z-50 transition-all duration-300 backdrop-blur-md bg-black/40 border-b border-white/5"
-        aria-label="Primary"
-      >
-        <Link href="/" onClick={close} className="z-50 flex items-center gap-3">
-          <BrandLogo className="nav-brand" />
-        </Link>
-        <div className="hidden xl:flex items-center space-x-8 text-xs uppercase tracking-[0.25em] text-white/70 font-sans font-medium">
-          {navigation.links.map((link) => (
+      <nav className="site-nav" aria-label="Primary">
+        <div className="site-nav-inner content-shell">
+          <div className="nav-links nav-links-start">
+            {pages.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+                onClick={close}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+          <Link
+            href="/"
+            onClick={close}
+            className="nav-home"
+            aria-label="The Unscripted Stories, home"
+          >
+            <BrandLogo className="nav-brand" />
+          </Link>
+          <div className="nav-links nav-links-end">
             <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
+              href={inquire.href}
+              aria-current={pathname === inquire.href ? "page" : undefined}
               onClick={close}
-              className={`hover:text-white transition-colors duration-200${link.href === "/contact" ? " border border-white/20 px-4 py-2 rounded-full hover:border-white" : ""}`}
+              className="nav-inquire"
             >
-              {link.label}
+              {inquire.label}
             </Link>
-          ))}
+          </div>
+          <button
+            ref={button}
+            id="menu-toggle"
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="menu-overlay"
+            className="menu-toggle"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
         </div>
-        <button
-          ref={button}
-          id="menu-toggle"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={open}
-          aria-controls="menu-overlay"
-          className="z-50 text-white flex xl:hidden items-center justify-center gap-3 group px-2.5 rounded-lg transition-colors"
-        >
-          <span className="text-xs tracking-widest uppercase text-white/70 group-hover:text-white transition-colors font-sans hidden sm:inline">
-            Menu
-          </span>
-          <span className="menu-icon" data-open={open} aria-hidden="true">
-            <span />
-            <span />
-          </span>
-        </button>
       </nav>
       <div
         ref={overlay}
         id="menu-overlay"
-        className={`fixed inset-0 bg-[#111]/95 backdrop-blur-xl z-40 flex items-center justify-center${open ? " active" : ""}`}
+        className={`menu-overlay${open ? " active" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label="Site navigation"
         aria-hidden={!open}
         inert={!open}
       >
-        <ul className="text-center space-y-4 md:space-y-6">
-          {navigation.menu.map((link, index) => (
-            <li key={link.href} className="overflow-hidden">
+        <ul className="content-shell">
+          {navigation.menu.map((link) => (
+            <li key={link.href}>
               <Link
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
                 onClick={close}
-                style={{
-                  transitionDelay: open ? `${index * 0.025}s` : "0s",
-                }}
-                className="menu-link block text-3xl sm:text-5xl md:text-6xl font-display uppercase tracking-widest text-white/70 hover:text-white transition-colors translate-y-full"
+                className="menu-link"
               >
                 {link.label}
               </Link>

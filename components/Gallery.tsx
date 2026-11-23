@@ -55,12 +55,6 @@ export function Gallery({ images }: { images: GalleryItem[] }) {
                     : "(min-width: 900px) 25vw, 50vw"
                 }
               />
-              <span className="gallery-tile-hint" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-                <span>
-                  <Icon name="arrow-up-right" />
-                </span>
-              </span>
             </button>
           ))}
         </div>
@@ -96,7 +90,7 @@ export function Gallery({ images }: { images: GalleryItem[] }) {
                 aria-label="Close photograph"
                 onClick={() => setSelected(null)}
               >
-                Close <Icon name="close" />
+                <Icon name="close" />
               </button>
             </div>
             <Image

@@ -1,0 +1,32 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Photographic",
+  "theme": "brand",
+  "axes": "dark/high-contrast-serif/warm",
+  "hero": "Ledge",
+  "nav": "masthead",
+  "footer": "mast",
+  "imagery": "photographs, the user's own, natural",
+  "photos": [],
+  "entry": "hero frames settle once",
+  "sections": [
+   "Statement",
+   "Grid",
+   "Steps",
+   "Split",
+   "Rows",
+   "Grid"
+  ],
+  "signature": "six frames of real couples laid out like a contact sheet",
+  "waived": [
+   "44c",
+   "79",
+   "83"
+  ],
+  "prompt": "wedding film and photography studio; couples enquire by WhatsApp",
+  "date": "2026-11-23"
+ }
+]

@@ -130,38 +130,45 @@ test("mobile journal uses a grid and full-frame accessible viewer", async ({
     .screenshot({ path: "test-results/journal-mobile.png" });
 });
 
-test("inquiry validates, formats all details and targets the configured WhatsApp number", async ({
+test("inquiry walks through three steps, validates each, and targets the configured WhatsApp number", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/contact");
-  await page
-    .getByRole("button", { name: "Prepare my WhatsApp inquiry" })
-    .click();
-  await expect(page.locator(".whatsapp-action")).toHaveCount(0);
+  const next = page.getByRole("button", { name: "Next" });
+  const prepare = page.getByRole("button", {
+    name: "Prepare my WhatsApp inquiry",
+  });
+  // Step 1 blocks until its required fields are right.
+  await next.click();
+  await expect(page.locator("#name-error")).toBeVisible();
+  await expect(page.locator("#city")).toHaveCount(0);
   await page.locator("#name").fill("Ananya & Arun");
   await page.locator("#partner").fill("Arun");
   await page.locator("#email").fill("couple@example.com");
+  await page.locator("#phone").fill("12");
+  await next.click();
+  await expect(page.locator("#phone-error")).toBeVisible();
   await page.locator("#phone").fill("+91 9876543210");
+  await next.click();
+  // Step 2: a last day before the first is refused.
   await page.locator("#date").fill("2030-02-10");
   await page.locator("#endDate").fill("2030-02-09");
   await page.locator("#city").fill("Kochi");
-  await page
-    .getByRole("button", { name: "Prepare my WhatsApp inquiry" })
-    .click();
-  await expect(page.locator(".whatsapp-action")).toHaveCount(0);
+  await next.click();
+  await expect(page.locator("#endDate-error")).toBeVisible();
   await page.locator("#endDate").fill("2030-02-12");
-  await page.locator("#venue").fill("Garden & Beach");
+  await next.click();
+  // Step 3 is optional.
   await page.locator("#guests").fill("150");
   await page.locator("#events").fill("Mehendi + wedding, 3 days");
   await page.locator("#budget").selectOption("₹2–4 lakhs");
-  await page.locator("#referral").fill("Instagram");
   await page
     .locator("#story")
     .fill("Family, music & a sunset ceremony.\nWe love candid photographs 💛");
-  await page
-    .getByRole("button", { name: "Prepare my WhatsApp inquiry" })
-    .click();
+  await expect(page.locator(".whatsapp-action")).toHaveCount(0);
+  await prepare.click();
   const url = new URL(
     (await page.locator(".whatsapp-action").getAttribute("href"))!,
   );
@@ -176,11 +183,9 @@ test("inquiry validates, formats all details and targets the configured WhatsApp
     "+91 9876543210",
     "2030-02-10 to 2030-02-12",
     "Kochi",
-    "Garden & Beach",
     "150",
     "Mehendi + wedding, 3 days",
     "₹2–4 lakhs",
-    "Instagram",
     "photographs 💛",
   ])
     expect(message).toContain(text);
@@ -190,13 +195,17 @@ test("inquiry validates, formats all details and targets the configured WhatsApp
     "_blank",
   );
   await page.screenshot({ path: "test-results/inquiry-ready-mobile.png" });
+  // Going back and editing hides the stale preview; answers are kept.
+  await page.getByRole("button", { name: "Back" }).click();
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page.locator("#name")).toHaveValue("Ananya & Arun");
   await page.locator("#name").fill("Updated name");
   await expect(page.locator(".whatsapp-action")).toHaveCount(0);
-  await page.getByLabel("Our dates are flexible").check();
-  await expect(page.locator("#date")).toBeDisabled();
-  await page
-    .getByRole("button", { name: "Prepare my WhatsApp inquiry" })
-    .click();
+  await next.click();
+  await page.getByLabel("We haven’t fixed a date yet").check();
+  await expect(page.locator("#date")).toHaveCount(0);
+  await next.click();
+  await prepare.click();
   const flexible = new URL(
     (await page.locator(".whatsapp-action").getAttribute("href"))!,
   ).searchParams.get("text")!;
@@ -230,69 +239,24 @@ test("server-rendered pages and native FAQ remain usable without JavaScript", as
   await context.close();
 });
 
-test("signature draws, then the photo grid rises, and plays once per session", async ({
+test("splash plays once per visit, then the frames settle", async ({
   page,
 }) => {
   await page.goto("/");
-  const splash = page.locator(".brand-splash");
-  await expect(splash).toBeVisible();
-  await expect(page.locator(".splash-count")).toBeVisible();
-  await expect(page.locator(".brand-experience")).toHaveAttribute(
-    "data-entry",
-    "grid",
-  );
-  await expect(page.locator(".brand-experience")).toHaveAttribute(
-    "data-intro",
-    "gathering",
-    { timeout: 5000 },
-  );
-  await expect(page.locator(".splash-mark .logo-letter").first()).toHaveCSS(
-    "animation-name",
-    "signature-ink",
-  );
-  await page.waitForTimeout(1900);
-  await page.screenshot({ path: "test-results/logo-assembled.png" });
-  await expect(splash).toBeHidden({ timeout: 8000 });
+  await expect(page.locator(".brand-splash")).toBeVisible();
+  await expect(page.locator(".brand-splash")).toBeHidden({ timeout: 3000 });
+  await expect(page.locator(".mosaic-title")).toBeVisible();
   await expect(page.locator(".mosaic-tile").last()).toHaveCSS(
-    "transform",
-    "none",
-  );
-  await expect(page.locator("nav[aria-label='Primary']")).toHaveCSS(
     "opacity",
     "1",
+    { timeout: 3000 },
   );
-  await page.screenshot({ path: "test-results/grid-revealed.png" });
   await page.reload();
-  await expect(page.locator(".brand-experience")).toHaveAttribute(
-    "data-intro",
-    "ready",
-  );
-  await expect(splash).toBeHidden();
-  await page.evaluate(() => sessionStorage.clear());
-  await page.reload();
-  await expect(splash).toBeVisible();
-  await page.getByRole("button", { name: "Skip intro" }).click();
-  await expect(splash).toBeHidden();
-});
-
-test("intro can be skipped without restarting, and respects reduced motion", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Skip intro" }).click();
-  await page.waitForTimeout(4200);
-  await expect(page.locator(".brand-experience")).toHaveAttribute(
-    "data-intro",
-    "ready",
-  );
   await expect(page.locator(".brand-splash")).toBeHidden();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.evaluate(() => sessionStorage.clear());
   await page.reload();
-  await expect(page.locator(".brand-experience")).toHaveAttribute(
-    "data-intro",
-    "ready",
-  );
+  await expect(page.locator(".brand-splash")).toBeHidden();
   await expect(page.locator(".mosaic-tile").first()).toHaveCSS(
     "animation-name",
     "none",
@@ -332,13 +296,10 @@ test("expanded home chapters link to detailed pages and questions work", async (
   });
 });
 
-test("smooth scroll reveals everything, wide photos line up, and 404 is branded", async ({
+test("scrolling shows everything, wide photos line up, and 404 is branded", async ({
   page,
 }) => {
-  await page.goto("/");
-  await page.evaluate(() => sessionStorage.setItem("intro-seen", "1"));
   await page.goto("/stories");
-  await expect(page.locator("html")).toHaveClass(/lenis/);
   await page.mouse.move(700, 400);
   const height = await page.evaluate(() => document.body.scrollHeight);
   for (let y = 0; y < height; y += 600) {
