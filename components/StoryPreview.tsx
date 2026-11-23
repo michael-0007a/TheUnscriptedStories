@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import data from "@/content/site.json";
+import { Icon } from "@/components/Icon";
 
 export function StoryPreview() {
   return (
@@ -17,7 +19,7 @@ export function StoryPreview() {
           </h2>
         </div>
         <Link className="text-link" href="/stories">
-          Explore the stories ↗
+          Explore the stories <Icon name="arrow-up-right" />
         </Link>
       </div>
       <div className="story-preview-grid">
@@ -28,13 +30,12 @@ export function StoryPreview() {
             className="story-preview-card"
           >
             <div className="story-preview-image">
-              <img
+              <Image
                 src={story.image.src}
                 alt={story.image.alt}
-                width={story.image.width}
-                height={story.image.height}
-                loading="lazy"
-                decoding="async"
+                width={Number(story.image.width)}
+                height={Number(story.image.height)}
+                sizes="(min-width: 768px) 50vw, 100vw"
               />
             </div>
             <div className="story-preview-caption">
@@ -42,7 +43,9 @@ export function StoryPreview() {
                 <p className="eyebrow">{story.location}</p>
                 <h3>{story.title}</h3>
               </div>
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">
+                <Icon name="arrow-up-right" />
+              </span>
             </div>
           </Link>
         ))}

@@ -83,7 +83,7 @@ test("statement appears once and navigation opens real pages", async ({
   );
   await expect(page.locator("main")).not.toHaveAttribute("inert");
   await page.goBack();
-  await expect(page.locator(".hero-title")).toBeVisible();
+  await expect(page.locator(".mosaic-title")).toBeVisible();
 });
 
 test("mobile journal uses a grid and full-frame accessible viewer", async ({
@@ -230,32 +230,45 @@ test("server-rendered pages and native FAQ remain usable without JavaScript", as
   await context.close();
 });
 
-test("signature draws before vines grow and replays on reload", async ({
+test("signature draws, then the photo grid rises, and plays once per session", async ({
   page,
 }) => {
   await page.goto("/");
   const splash = page.locator(".brand-splash");
   await expect(splash).toBeVisible();
-  await expect(
-    page.locator(".hero-botanical-left .vine-stem").first(),
-  ).toHaveCSS("animation-play-state", "paused");
+  await expect(page.locator(".splash-count")).toBeVisible();
+  await expect(page.locator(".brand-experience")).toHaveAttribute(
+    "data-entry",
+    "grid",
+  );
+  await expect(page.locator(".brand-experience")).toHaveAttribute(
+    "data-intro",
+    "gathering",
+    { timeout: 5000 },
+  );
   await expect(page.locator(".splash-mark .logo-letter").first()).toHaveCSS(
     "animation-name",
     "signature-ink",
   );
-  await page.waitForTimeout(3100);
+  await page.waitForTimeout(1900);
   await page.screenshot({ path: "test-results/logo-assembled.png" });
+  await expect(splash).toBeHidden({ timeout: 8000 });
+  await expect(page.locator(".mosaic-tile").last()).toHaveCSS(
+    "transform",
+    "none",
+  );
+  await expect(page.locator("nav[aria-label='Primary']")).toHaveCSS(
+    "opacity",
+    "1",
+  );
+  await page.screenshot({ path: "test-results/grid-revealed.png" });
+  await page.reload();
+  await expect(page.locator(".brand-experience")).toHaveAttribute(
+    "data-intro",
+    "ready",
+  );
   await expect(splash).toBeHidden();
-  await expect(
-    page.locator(".hero-botanical-left .vine-stem").first(),
-  ).toHaveCSS("animation-play-state", "running");
-  await expect(
-    page.locator(".hero-botanical-left .vine-stem").first(),
-  ).toHaveCSS("stroke-dashoffset", "0px");
-  await expect(
-    page.locator(".hero-botanical-left .vine-flower").last(),
-  ).toHaveCSS("opacity", "1");
-  await page.screenshot({ path: "test-results/vines-grown.png" });
+  await page.evaluate(() => sessionStorage.clear());
   await page.reload();
   await expect(splash).toBeVisible();
   await page.getByRole("button", { name: "Skip intro" }).click();
@@ -280,7 +293,7 @@ test("intro can be skipped without restarting, and respects reduced motion", asy
     "data-intro",
     "ready",
   );
-  await expect(page.locator(".vine-stem").first()).toHaveCSS(
+  await expect(page.locator(".mosaic-tile").first()).toHaveCSS(
     "animation-name",
     "none",
   );
@@ -292,8 +305,10 @@ test("expanded home chapters link to detailed pages and questions work", async (
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.locator(".growing-vine")).toHaveCount(4);
-  await expect(page.locator(".home-about a")).toHaveAttribute("href", "/about");
+  await expect(page.locator(".about-feature a")).toHaveAttribute(
+    "href",
+    "/about",
+  );
   await expect(page.locator(".home-experience a").first()).toHaveAttribute(
     "href",
     "/experience",
@@ -315,4 +330,29 @@ test("expanded home chapters link to detailed pages and questions work", async (
     path: "test-results/extended-home-desktop.png",
     fullPage: true,
   });
+});
+
+test("smooth scroll reveals everything, wide photos line up, and 404 is branded", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => sessionStorage.setItem("intro-seen", "1"));
+  await page.goto("/stories");
+  await expect(page.locator("html")).toHaveClass(/lenis/);
+  await page.mouse.move(700, 400);
+  const height = await page.evaluate(() => document.body.scrollHeight);
+  for (let y = 0; y < height; y += 600) {
+    await page.mouse.wheel(0, 600);
+    await page.waitForTimeout(100);
+  }
+  await expect(page.locator(".rv-wait")).toHaveCount(0, { timeout: 5000 });
+  const wide = page.locator(".gallery-tile.is-wide").first();
+  const sizes = await wide.evaluate((el) => {
+    const row = el.getBoundingClientRect().top;
+    const next = el.nextElementSibling ?? el.previousElementSibling!;
+    return [el.getBoundingClientRect().height, next.getBoundingClientRect().height, row];
+  });
+  expect(Math.abs(sizes[0] - sizes[1])).toBeLessThan(2);
+  await page.goto("/no-such-page");
+  await expect(page.locator("h1")).toContainText("This moment");
 });

@@ -10,6 +10,20 @@ import "./site.css";
 import "./motion.css";
 import "./refinements.css";
 import { BrandIntro } from "@/components/BrandIntro";
+import { Motion } from "@/components/Motion";
+import { ViewTransition } from "react";
+import { Allura, Poppins } from "next/font/google";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-poppins",
+});
+const allura = Allura({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-allura",
+});
 
 const { seo, navigation } = data;
 export const metadata: Metadata = {
@@ -23,14 +37,12 @@ export const metadata: Metadata = {
     siteName: navigation.brand,
     title: seo.title,
     description: seo.socialDescription,
-    images: [seo.socialImage],
     url: seo.url,
   },
   twitter: {
     card: "summary_large_image",
     title: seo.title,
     description: seo.socialDescription,
-    images: [seo.socialImage],
   },
 };
 export const viewport: Viewport = {
@@ -57,18 +69,12 @@ export default function RootLayout({
     ],
   };
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${poppins.variable} ${allura.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Allura&family=Poppins:wght@300;400;500;600&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -83,9 +89,12 @@ export default function RootLayout({
           </a>
           <Navigation />
           <main id="main-content" tabIndex={-1}>
-            <div id="smooth-content">{children}</div>
+            <div id="smooth-content">
+              <ViewTransition default="page">{children}</ViewTransition>
+            </div>
           </main>
           <SiteFooter />
+          <Motion />
         </BrandIntro>
       </body>
     </html>

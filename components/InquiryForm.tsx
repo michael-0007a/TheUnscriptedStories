@@ -7,6 +7,7 @@ import {
   whatsappInquiryUrl,
   type Inquiry,
 } from "@/lib/inquiry";
+import { Icon } from "@/components/Icon";
 
 const initial: Inquiry = {
   name: "",
@@ -255,7 +256,10 @@ export function InquiryForm() {
           </label>
         </fieldset>
         <button type="submit" className="brand-button prepare-button">
-          Prepare my WhatsApp inquiry <span aria-hidden="true">↗</span>
+          Prepare my WhatsApp inquiry{" "}
+          <span aria-hidden="true">
+            <Icon name="arrow-up-right" />
+          </span>
         </button>
         <p className="form-note">
           You’ll review your message before opening WhatsApp. Nothing is sent
@@ -291,7 +295,10 @@ export function InquiryForm() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open WhatsApp <span aria-hidden="true">↗</span>
+                Open WhatsApp{" "}
+                <span aria-hidden="true">
+                  <Icon name="arrow-up-right" />
+                </span>
               </a>
               <div className="message-actions">
                 <button type="button" onClick={copy}>
@@ -309,7 +316,9 @@ export function InquiryForm() {
             </>
           ) : (
             <div className="message-placeholder">
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">
+                <Icon name="arrow-up-right" />
+              </span>
               <p>
                 Fill in your details and prepare your inquiry to preview the
                 message here.
@@ -323,7 +332,7 @@ export function InquiryForm() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {contact.whatsappNumber} ↗
+              {contact.whatsappNumber} <Icon name="arrow-up-right" />
             </a>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </div>

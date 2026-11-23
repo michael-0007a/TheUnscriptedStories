@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/Icon";
 
 type GalleryItem = {
   id: string;
@@ -29,32 +31,39 @@ export function Gallery({ images }: { images: GalleryItem[] }) {
     );
   return (
     <>
-      <div className="photo-grid">
-        {images.map((item, index) => (
-          <button
-            key={item.id}
-            type="button"
-            className="gallery-tile"
-            aria-label={`View photograph: ${item.image.alt}`}
-            onClick={(event) => {
-              opener.current = event.currentTarget;
-              setSelected(index);
-            }}
-          >
-            <img
-              src={item.image.src}
-              alt={item.image.alt}
-              width={item.image.width}
-              height={item.image.height}
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="gallery-tile-hint" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-              <span>↗</span>
-            </span>
-          </button>
-        ))}
+      <div className="photo-grid-wrap">
+        <div className="photo-grid">
+          {images.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`gallery-tile${Number(item.image.width) > Number(item.image.height) ? " is-wide" : ""}`}
+              aria-label={`View photograph: ${item.image.alt}`}
+              onClick={(event) => {
+                opener.current = event.currentTarget;
+                setSelected(index);
+              }}
+            >
+              <Image
+                src={item.image.src}
+                alt={item.image.alt}
+                width={Number(item.image.width)}
+                height={Number(item.image.height)}
+                sizes={
+                  Number(item.image.width) > Number(item.image.height)
+                    ? "(min-width: 900px) 50vw, 100vw"
+                    : "(min-width: 900px) 25vw, 50vw"
+                }
+              />
+              <span className="gallery-tile-hint" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+                <span>
+                  <Icon name="arrow-up-right" />
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
       <dialog
         ref={dialog}
@@ -87,13 +96,17 @@ export function Gallery({ images }: { images: GalleryItem[] }) {
                 aria-label="Close photograph"
                 onClick={() => setSelected(null)}
               >
-                Close ×
+                Close <Icon name="close" />
               </button>
             </div>
-            <img
+            <Image
               className="lightbox-photo"
               src={images[selected].image.src}
               alt={images[selected].image.alt}
+              width={Number(images[selected].image.width)}
+              height={Number(images[selected].image.height)}
+              sizes="100vw"
+              loading="eager"
             />
             <div className="lightbox-bottom">
               <button
@@ -101,7 +114,7 @@ export function Gallery({ images }: { images: GalleryItem[] }) {
                 aria-label="Previous photograph"
                 onClick={() => move(-1)}
               >
-                ←
+                <Icon name="arrow-left" />
               </button>
               <p>{images[selected].image.alt}</p>
               <button
@@ -109,7 +122,7 @@ export function Gallery({ images }: { images: GalleryItem[] }) {
                 aria-label="Next photograph"
                 onClick={() => move(1)}
               >
-                →
+                <Icon name="arrow-right" />
               </button>
             </div>
           </div>

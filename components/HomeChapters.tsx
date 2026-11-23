@@ -2,36 +2,21 @@ import Link from "next/link";
 import content from "@/content/home.json";
 import data from "@/content/site.json";
 import { BotanicalArt } from "./BotanicalArt";
+import { AboutFeature } from "./AboutFeature";
+import { Icon } from "@/components/Icon";
 
 export function HomeAbout() {
   return (
-    <section
-      className="home-about content-shell section-space"
-      aria-labelledby="home-about-title"
-    >
-      <div className="home-about-photo">
-        <img
-          src={data.director.image.src}
-          alt={data.director.image.alt}
-          width={1080}
-          height={720}
-          loading="lazy"
-        />
-        <span>{content.about.caption}</span>
-      </div>
-      <div className="home-editorial-copy">
-        <p className="eyebrow">{content.about.eyebrow}</p>
-        <h2 id="home-about-title">
-          {content.about.title}
-          <em>{content.about.accent}</em>
-        </h2>
-        <p>{content.about.description}</p>
-        <p>{content.about.detail}</p>
-        <Link className="text-link" href="/about">
-          Meet the people behind the camera <span aria-hidden="true">↗</span>
-        </Link>
-      </div>
-    </section>
+    <AboutFeature
+      headingLevel="h2"
+      label={content.about.eyebrow}
+      heading={`${content.about.title} ${content.about.accent}`}
+      lead={content.about.description}
+      noteLabel={content.about.caption}
+      notes={[content.about.detail]}
+      image={content.about.image}
+      link={{ href: "/about", label: "Meet the people behind the camera" }}
+    />
   );
 }
 export function HomeExperience() {
@@ -51,7 +36,7 @@ export function HomeExperience() {
             </h2>
           </div>
           <Link href="/experience" className="text-link">
-            Explore the full experience ↗
+            Explore the full experience <Icon name="arrow-up-right" />
           </Link>
         </div>
         <div className="experience-preview-grid">
@@ -66,7 +51,10 @@ export function HomeExperience() {
         <div className="home-experience-note">
           <p>{content.experience.note}</p>
           <Link href="/contact" className="brand-button">
-            Start with a conversation <span aria-hidden="true">↗</span>
+            Start with a conversation{" "}
+            <span aria-hidden="true">
+              <Icon name="arrow-up-right" />
+            </span>
           </Link>
         </div>
       </div>
@@ -87,7 +75,7 @@ export function HomeQuestions() {
         </h2>
         <p>{content.questions.description}</p>
         <Link href="/experience#faq" className="text-link">
-          More about working together ↗
+          More about working together <Icon name="arrow-up-right" />
         </Link>
       </div>
       <div className="home-question-list">

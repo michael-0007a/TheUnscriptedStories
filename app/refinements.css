@@ -54,44 +54,11 @@ nav[aria-label="Primary"] a {
 .inquiry-form :is(input, select, textarea):user-invalid {
   border-color: #ed9987;
 }
-.hero-botanical-lower-right {
-  position: absolute;
-  width: clamp(180px, 23vw, 400px);
-  right: -60px;
-  bottom: -145px;
-  transform: rotate(-28deg);
-  opacity: 0.9;
-}
-.hero-botanical-upper-left {
-  position: absolute;
-  width: clamp(160px, 19vw, 310px);
-  left: -100px;
-  top: 65px;
-  transform: rotate(165deg);
-  opacity: 0.55;
-}
-.home-about,
 .home-questions {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: clamp(36px, 7vw, 160px);
   align-items: center;
-}
-.home-about-photo {
-  position: relative;
-}
-.home-about-photo img {
-  width: 100%;
-  aspect-ratio: 5/4;
-  object-fit: cover;
-  border-radius: 3px;
-}
-.home-about-photo > span {
-  display: block;
-  color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.035em;
-  margin-top: 1rem;
 }
 .home-editorial-copy h2 {
   font-size: clamp(2rem, 3.4vw, 4.7rem);
@@ -103,7 +70,7 @@ nav[aria-label="Primary"] a {
 .home-editorial-copy h2 em {
   display: block;
   color: var(--brand);
-  font-family: Allura, cursive;
+  font-family: var(--font-allura), cursive;
   font-weight: 400;
   font-size: 1.3em;
   line-height: 1.16;
@@ -217,13 +184,9 @@ nav[aria-label="Primary"] a {
   padding-bottom: 1.6rem;
 }
 @media (max-width: 700px) {
-  .home-about,
   .home-questions {
     grid-template-columns: 1fr;
     gap: 2.5rem;
-  }
-  .home-about-photo img {
-    aspect-ratio: 4/3;
   }
   .home-editorial-copy h2 {
     font-size: 2.15rem;
@@ -251,19 +214,6 @@ nav[aria-label="Primary"] a {
     flex-direction: column;
     align-items: start;
     margin-top: 2.5rem;
-  }
-  .hero-botanical-lower-right {
-    width: 185px;
-    right: -100px;
-    bottom: -40px;
-    transform: rotate(-15deg);
-    opacity: 0.85;
-  }
-  .hero-botanical-upper-left {
-    width: 145px;
-    left: -100px;
-    top: 110px;
-    opacity: 0.55;
   }
   .question-bloom {
     width: 55px;
@@ -324,4 +274,192 @@ nav[aria-label="Primary"] a {
   #menu-overlay {
     transform: none;
   }
+}
+
+/* SVG icons that replace text arrows (iOS turns those into emoji). */
+.icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  flex-shrink: 0;
+}
+
+/* Menu button: fixed-size icon, ring drawn inside so nothing can clip it. */
+#menu-toggle {
+  min-width: 44px;
+  min-height: 44px;
+}
+#menu-toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+nav[aria-label="Primary"] {
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.menu-icon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 14px;
+}
+.menu-icon > span {
+  position: absolute;
+  right: 0;
+  width: 24px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 1px;
+  transition:
+    top 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.menu-icon > span:first-child {
+  top: 3px;
+}
+.menu-icon > span:last-child {
+  top: 10px;
+  width: 16px;
+}
+.menu-icon[data-open="true"] > span {
+  top: 6.25px;
+  width: 24px;
+}
+.menu-icon[data-open="true"] > span:first-child {
+  transform: rotate(45deg);
+}
+.menu-icon[data-open="true"] > span:last-child {
+  transform: rotate(-45deg);
+}
+@media (hover: hover) {
+  #menu-toggle:hover .menu-icon > span:last-child {
+    width: 24px;
+  }
+}
+
+/* About: full-bleed portrait behind a left column of large text. */
+.about-feature {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  background: var(--ink);
+}
+.about-feature > * {
+  grid-area: 1 / 1;
+}
+.about-feature-media {
+  position: relative;
+  z-index: -1;
+}
+.about-feature-frame {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.about-feature-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  filter: grayscale(1);
+}
+.about-feature-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    #050505 0%,
+    #050505f0 38%,
+    #050505b3 60%,
+    #05050540 100%
+  );
+}
+/* Ink blot on hover, siemprericc style: the photo shows in black and white,
+   and the blot reveals it in colour (InkCursor). */
+.ink-cursor {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.about-feature-text {
+  text-shadow: 0 1px 18px #0009;
+}
+.about-feature-body {
+  padding-block: clamp(140px, 28vh, 300px) clamp(100px, 20vh, 220px);
+}
+.about-feature-text {
+  max-width: 44rem;
+}
+.about-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #d8d4ca;
+  margin-bottom: 22px;
+}
+.about-label::before {
+  content: "[";
+}
+.about-label::after {
+  content: "]";
+}
+.about-lead {
+  font-size: clamp(28px, 2.9vw, 44px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: #f6f2e8;
+}
+.about-lead-soft {
+  margin-top: 0.6em;
+  color: #f6f2e8b8;
+}
+.about-label-notes {
+  margin-top: clamp(64px, 12vh, 140px);
+}
+.about-note {
+  font-size: 17px;
+  line-height: 1.75;
+  color: #d8d4ca;
+  max-width: 38em;
+}
+.about-note + .about-note {
+  margin-top: 1em;
+}
+.about-feature .text-link {
+  margin-top: 32px;
+}
+@media (max-width: 900px) {
+  .about-feature-frame::before {
+    background: linear-gradient(180deg, #050505cc, #050505b3 50%, #050505e6);
+  }
+  .about-note {
+    font-size: 16px;
+  }
+}
+.rw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.rw > span {
+  display: inline-block;
+}
+.rw-armed .rw > span {
+  transform: translateY(105%);
+}
+.rw-armed.rw-in .rw > span {
+  transform: none;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: min(calc(var(--w) * 22ms), 1.2s);
 }

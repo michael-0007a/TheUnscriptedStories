@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import data from "@/content/site.json";
 import contact from "@/content/contact.json";
+import { Icon } from "@/components/Icon";
 
 export function SiteFooter() {
   return (
@@ -13,7 +14,10 @@ export function SiteFooter() {
             Let’s make something <em>worth keeping.</em>
           </h2>
           <Link href="/contact" className="brand-button">
-            Tell us about your day <span aria-hidden="true">↗</span>
+            Tell us about your day{" "}
+            <span aria-hidden="true">
+              <Icon name="arrow-up-right" />
+            </span>
           </Link>
         </div>
         <div className="footer-identity">
@@ -29,14 +33,14 @@ export function SiteFooter() {
         <p>{data.contact.description2}</p>
         <div>
           <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
-            Instagram ↗
+            Instagram <Icon name="arrow-up-right" />
           </a>
           <a
             href={`https://wa.me/${contact.whatsappNumber.replace(/\D/g, "")}`}
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp ↗
+            WhatsApp <Icon name="arrow-up-right" />
           </a>
           <Link href="/contact">Inquire</Link>
         </div>

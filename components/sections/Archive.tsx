@@ -1,6 +1,7 @@
 import Link from "next/link";
 import data from "@/content/site.json";
 import { Gallery } from "@/components/Gallery";
+import { Icon } from "@/components/Icon";
 
 export function Archive({ preview = false }: { preview?: boolean }) {
   return (
@@ -32,7 +33,7 @@ export function Archive({ preview = false }: { preview?: boolean }) {
         />
         {preview && (
           <Link href="/stories#work" className="archive-more text-link">
-            See the full journal ↗
+            See the full journal <Icon name="arrow-up-right" />
           </Link>
         )}
       </div>
