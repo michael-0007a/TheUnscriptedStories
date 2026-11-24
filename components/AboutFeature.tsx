@@ -16,8 +16,8 @@ export function AboutFeature({
   label: string;
   heading: string;
   lead: string;
-  noteLabel: string;
-  notes: string[];
+  noteLabel?: string;
+  notes?: string[];
   image: { src: string; alt: string };
   link?: { href: string; label: string };
 }) {
@@ -40,12 +40,14 @@ export function AboutFeature({
           <p className="about-label">[{label}]</p>
           <Heading className="about-lead">{heading}</Heading>
           <p className="about-lead-soft">{lead}</p>
-          <div className="about-notes">
-            <h3 className="about-label">[{noteLabel}]</h3>
-            {notes.map((note) => (
-              <p key={note}>{note}</p>
-            ))}
-          </div>
+          {noteLabel && notes && (
+            <div className="about-notes">
+              <h3 className="about-label">[{noteLabel}]</h3>
+              {notes.map((note) => (
+                <p key={note}>{note}</p>
+              ))}
+            </div>
+          )}
           {link && (
             <Link className="text-link" href={link.href}>
               {link.label}

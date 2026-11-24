@@ -4,6 +4,7 @@ import contact from "@/content/contact.json";
 import { Navigation } from "@/components/Navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BrandLogo } from "@/components/BrandLogo";
+import { Motion } from "@/components/Motion";
 import "./globals.css";
 import { ViewTransition } from "react";
 import { Allura, Gloock, Hanken_Grotesk } from "next/font/google";
@@ -78,7 +79,7 @@ export default function RootLayout({
         {/* Before first paint: show the splash once per visit, never under reduced motion; any input skips it. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(!sessionStorage.getItem("splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.dataset.splash="";sessionStorage.setItem("splash","1");var o=function(){delete d.dataset.splash};["pointerdown","keydown","wheel","touchstart"].forEach(function(e){addEventListener(e,o,{once:true,passive:true})});setTimeout(o,2200)}}catch(e){}`,
+            __html: `try{if(!sessionStorage.getItem("splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.dataset.splash=location.pathname==="/"?"pile":"";sessionStorage.setItem("splash","1");var o=function(){delete d.dataset.splash};["pointerdown","keydown","wheel","touchstart"].forEach(function(e){addEventListener(e,o,{once:true,passive:true})});setTimeout(o,location.pathname==="/"?5000:2400)}}catch(e){}`,
           }}
         />
         <script
@@ -89,8 +90,13 @@ export default function RootLayout({
         />
       </head>
       <body>
+        {/* Two layers so the photographs can gather between the paper and the signature. */}
         <div className="brand-splash" aria-hidden="true">
-          <BrandLogo className="splash-logo" />
+          <div className="splash-bg" />
+          <div className="splash-mark">
+            <BrandLogo className="splash-logo" />
+            <span className="splash-count" />
+          </div>
         </div>
         <a href="#main-content" className="skip-link">
           Skip to content
@@ -102,6 +108,7 @@ export default function RootLayout({
           </div>
         </main>
         <SiteFooter />
+        <Motion />
       </body>
     </html>
   );

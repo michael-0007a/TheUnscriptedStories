@@ -1,8 +1,25 @@
 import Link from "next/link";
 import data from "@/content/site.json";
-import { Gallery } from "@/components/Gallery";
+import blur from "@/content/blur.json";
+import { Gallery, type GalleryItem } from "@/components/Gallery";
 
+const byId = new Map(data.archive.images.map((item) => [item.id, item]));
+// Server side, so only the placeholders a page shows are sent to the browser.
+const pick = (ids: string[]): GalleryItem[] =>
+  ids.map((id) => {
+    const item = byId.get(id)!;
+    return { ...item, blur: (blur as Record<string, string>)[item.image.src] };
+  });
+
+/** The photo journal: the day in four chapters on /stories, twelve frames of it on home. */
 export function Archive({ preview = false }: { preview?: boolean }) {
+  const chapters = preview
+    ? [{ images: pick(data.archive.homePreview) }]
+    : data.archive.chapters.map((chapter) => ({
+        title: chapter.title,
+        line: chapter.line,
+        images: pick(chapter.ids),
+      }));
   return (
     <section
       id="work"
@@ -13,18 +30,19 @@ export function Archive({ preview = false }: { preview?: boolean }) {
         <div className="head-split">
           <h2>The photo journal</h2>
           <div>
-            <p className="lead">Found moments. Forever feelings.</p>
-            <p className="gallery-instruction">
-              A closer look at life, just as it happened. Tap a photograph to
-              see the whole frame.
+            <p className="lead">
+              {preview
+                ? "One day, from the veil to the last dance."
+                : "Found moments. Forever feelings."}
             </p>
+            {!preview && (
+              <p className="gallery-instruction">
+                Tap a photograph to see the whole frame.
+              </p>
+            )}
           </div>
         </div>
-        <Gallery
-          images={
-            preview ? data.archive.images.slice(0, 4) : data.archive.images
-          }
-        />
+        <Gallery chapters={chapters} />
         {preview && (
           <Link href="/stories#work" className="archive-more text-link">
             See the full journal

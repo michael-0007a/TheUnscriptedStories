@@ -1,21 +1,14 @@
 import { Hero } from "@/components/sections/Hero";
-import { Philosophy } from "@/components/sections/Philosophy";
 import { Archive } from "@/components/sections/Archive";
 import { StoryPreview } from "@/components/StoryPreview";
-import {
-  HomeAbout,
-  HomeExperience,
-  HomeQuestions,
-} from "@/components/HomeChapters";
+import { HomeAbout, HomeExperience } from "@/components/HomeChapters";
 export default function Home() {
   return (
     <>
       <Hero />
-      <Philosophy />
       <StoryPreview />
       <HomeExperience />
       <HomeAbout />
-      <HomeQuestions />
       <Archive preview />
     </>
   );

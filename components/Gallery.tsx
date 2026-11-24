@@ -4,12 +4,20 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 
-type GalleryItem = {
+export type GalleryItem = {
   id: string;
   image: { src: string; alt: string; width: string; height: string };
+  blur?: string;
 };
+type Chapter = { title?: string; line?: string; images: GalleryItem[] };
 
-export function Gallery({ images }: { images: GalleryItem[] }) {
+/** Photo grids, optionally in titled chapters; one viewer steps through every photo in order. */
+export function Gallery({ chapters }: { chapters: Chapter[] }) {
+  const images = chapters.flatMap((chapter) => chapter.images);
+  // Where each chapter starts in the flat list, so a tile knows its viewer index.
+  const starts = chapters.map((_, i) =>
+    chapters.slice(0, i).reduce((n, c) => n + c.images.length, 0),
+  );
   const [selected, setSelected] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -31,34 +39,47 @@ export function Gallery({ images }: { images: GalleryItem[] }) {
     );
   return (
     <>
-      <div className="photo-grid-wrap">
-        <div className="photo-grid">
-          {images.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`gallery-tile${Number(item.image.width) > Number(item.image.height) ? " is-wide" : ""}`}
-              aria-label={`View photograph: ${item.image.alt}`}
-              onClick={(event) => {
-                opener.current = event.currentTarget;
-                setSelected(index);
-              }}
-            >
-              <Image
-                src={item.image.src}
-                alt={item.image.alt}
-                width={Number(item.image.width)}
-                height={Number(item.image.height)}
-                sizes={
-                  Number(item.image.width) > Number(item.image.height)
-                    ? "(min-width: 900px) 50vw, 100vw"
-                    : "(min-width: 900px) 25vw, 50vw"
-                }
-              />
-            </button>
-          ))}
+      {chapters.map((chapter, c) => (
+        <div className="photo-grid-wrap" key={chapter.title ?? c}>
+          {chapter.title && (
+            <div className="gallery-chapter">
+              <h3>{chapter.title}</h3>
+              {chapter.line && <p>{chapter.line}</p>}
+            </div>
+          )}
+          <div className="photo-grid">
+            {chapter.images.map((item, i) => {
+              const index = starts[c] + i;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`gallery-tile${Number(item.image.width) > Number(item.image.height) ? " is-wide" : ""}`}
+                  aria-label={`View photograph: ${item.image.alt}`}
+                  onClick={(event) => {
+                    opener.current = event.currentTarget;
+                    setSelected(index);
+                  }}
+                >
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    width={Number(item.image.width)}
+                    height={Number(item.image.height)}
+                    placeholder={item.blur ? "blur" : "empty"}
+                    blurDataURL={item.blur}
+                    sizes={
+                      Number(item.image.width) > Number(item.image.height)
+                        ? "(min-width: 1440px) 720px, (min-width: 900px) 50vw, 100vw"
+                        : "(min-width: 1440px) 360px, (min-width: 900px) 25vw, 50vw"
+                    }
+                  />
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      ))}
       <dialog
         ref={dialog}
         className="image-lightbox"

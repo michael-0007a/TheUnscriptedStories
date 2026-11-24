@@ -1,6 +1,7 @@
 import Image from "next/image";
 import data from "@/content/site.json";
 import Link from "next/link";
+import { HeroIntro } from "@/components/HeroIntro";
 
 /** Ledge hero: six frames laid out like a contact sheet, the headline resting beneath. */
 export function Hero() {
@@ -25,6 +26,7 @@ export function Hero() {
             />
           </figure>
         ))}
+        <HeroIntro />
       </div>
       <div className="mosaic-intro content-shell">
         <h1 id="hero-title" className="mosaic-title">
