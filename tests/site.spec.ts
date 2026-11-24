@@ -5,11 +5,14 @@ import { whatsappInquiryUrl } from "../lib/inquiry";
 const routes = ["/", "/stories", "/about", "/experience", "/contact"];
 
 for (const [width, height] of [
+  [280, 653], // folded phone (Galaxy Z Fold cover screen)
   [320, 740],
   [390, 844],
   [768, 1024],
+  [1024, 1366], // iPad Pro portrait
   [844, 390],
   [1440, 900],
+  [1920, 1080],
   [2560, 1440],
   [3440, 1440],
 ]) {
@@ -114,6 +117,7 @@ test("mobile journal uses a grid and full-frame accessible viewer", async ({
   expect(
     await page
       .locator(".photo-grid")
+      .first()
       .evaluate((el) => getComputedStyle(el).display),
   ).toBe("grid");
   await page.locator("#work").scrollIntoViewIfNeeded();
@@ -243,13 +247,19 @@ test("splash plays once per visit, then the frames settle", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".brand-splash")).toBeVisible();
-  await expect(page.locator(".brand-splash")).toBeHidden({ timeout: 3000 });
+  await expect(page.locator(".splash-bg")).toBeVisible();
+  // Mid-intro, the prints gather over the splash before spreading into the grid.
+  await page.waitForTimeout(2200);
+  const mid = await page.locator(".mosaic-tile").first().evaluate(
+    (el) => getComputedStyle(el).transform,
+  );
+  expect(mid).not.toBe("none");
+  await expect(page.locator(".splash-bg")).toBeHidden({ timeout: 5000 });
   await expect(page.locator(".mosaic-title")).toBeVisible();
   await expect(page.locator(".mosaic-tile").last()).toHaveCSS(
     "opacity",
     "1",
-    { timeout: 3000 },
+    { timeout: 5000 },
   );
   await page.reload();
   await expect(page.locator(".brand-splash")).toBeHidden();
@@ -263,7 +273,7 @@ test("splash plays once per visit, then the frames settle", async ({
   );
 });
 
-test("expanded home chapters link to detailed pages and questions work", async ({
+test("home chapters link to the detailed pages", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -281,10 +291,6 @@ test("expanded home chapters link to detailed pages and questions work", async (
     "href",
     "/contact",
   );
-  await page.locator(".home-question-list summary").first().click();
-  await expect(
-    page.locator(".home-question-list details").first(),
-  ).toHaveAttribute("open", "");
   await page.screenshot({
     path: "test-results/extended-home-mobile.png",
     fullPage: true,
@@ -314,6 +320,12 @@ test("scrolling shows everything, wide photos line up, and 404 is branded", asyn
     return [el.getBoundingClientRect().height, next.getBoundingClientRect().height, row];
   });
   expect(Math.abs(sizes[0] - sizes[1])).toBeLessThan(2);
+  const flat = await page
+    .locator(".gallery-tile")
+    .evaluateAll((tiles) =>
+      tiles.filter((t) => t.getBoundingClientRect().height < 50).length,
+    );
+  expect(flat).toBe(0);
   await page.goto("/no-such-page");
   await expect(page.locator("h1")).toContainText("This moment");
 });

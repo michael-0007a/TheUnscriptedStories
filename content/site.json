@@ -611,7 +611,98 @@
     "href": "/contact",
     "linkLabel": "Open archive",
     "href2": "/contact",
-    "linkLabel2": "Open archive"
+    "linkLabel2": "Open archive",
+    "chapters": [
+      {
+        "title": "Before",
+        "line": "Veils, nerves, a last look in the mirror.",
+        "ids": [
+          "images-45",
+          "images-14",
+          "images-33",
+          "images-40",
+          "images-21",
+          "images-47",
+          "images-48",
+          "images-53",
+          "images-20",
+          "images-39",
+          "images-25",
+          "images-16"
+        ]
+      },
+      {
+        "title": "The vows",
+        "line": "Rings, steps, and everyone cheering.",
+        "ids": [
+          "images-43",
+          "images-18",
+          "images-37",
+          "images-6",
+          "images-51",
+          "images-49",
+          "images-41"
+        ]
+      },
+      {
+        "title": "Just the two of you",
+        "line": "The quiet in between.",
+        "ids": [
+          "images-44",
+          "images-8",
+          "images-12",
+          "images-17",
+          "images-9",
+          "images-29",
+          "images-31",
+          "images-3",
+          "images-38",
+          "images-24",
+          "images-2",
+          "images-10",
+          "images-15",
+          "images-23",
+          "images-28",
+          "images-32",
+          "images-35",
+          "images-13",
+          "images-1",
+          "images-36",
+          "images-22",
+          "images-26"
+        ]
+      },
+      {
+        "title": "Then, the party",
+        "line": "Drums, dancing, no schedule.",
+        "ids": [
+          "images-52",
+          "images-5",
+          "images-19",
+          "images-34",
+          "images-11",
+          "images-27",
+          "images-42",
+          "images-50",
+          "images-54",
+          "images-55"
+        ]
+      }
+    ],
+    "homePreview": [
+      "images-45",
+      "images-14",
+      "images-40",
+      "images-43",
+      "images-18",
+      "images-37",
+      "images-44",
+      "images-8",
+      "images-12",
+      "images-50",
+      "images-27",
+      "images-11"
+    ]
   },
   "director": {
     "image": {
