@@ -22,6 +22,7 @@ export function AboutFeature({
   link?: { href: string; label: string };
 }) {
   const Heading = headingLevel;
+  const NoteHeading = headingLevel === "h1" ? "h2" : "h3"; // one level under the heading, never skipping
   const isHero = headingLevel === "h1";
   return (
     <section className={`about-feature${isHero ? " is-hero" : ""}`}>
@@ -42,7 +43,7 @@ export function AboutFeature({
           <p className="about-lead-soft">{lead}</p>
           {noteLabel && notes && (
             <div className="about-notes">
-              <h3 className="about-label">[{noteLabel}]</h3>
+              <NoteHeading className="about-label">[{noteLabel}]</NoteHeading>
               {notes.map((note) => (
                 <p key={note}>{note}</p>
               ))}

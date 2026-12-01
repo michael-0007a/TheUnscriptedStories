@@ -66,8 +66,13 @@ export function Gallery({ chapters }: { chapters: Chapter[] }) {
                     alt={item.image.alt}
                     width={Number(item.image.width)}
                     height={Number(item.image.height)}
-                    placeholder={item.blur ? "blur" : "empty"}
-                    blurDataURL={item.blur}
+                    // The 12px preview as a plain background: the browser's upscale softens it, without
+                    // next/image's SVG blur filter, which cost ~300ms of main thread across 51 tiles on phones.
+                    style={
+                      item.blur
+                        ? { backgroundImage: `url(${item.blur})`, backgroundSize: "cover" }
+                        : undefined
+                    }
                     sizes={
                       Number(item.image.width) > Number(item.image.height)
                         ? "(min-width: 1440px) 720px, (min-width: 900px) 50vw, 100vw"

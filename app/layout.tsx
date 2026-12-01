@@ -97,6 +97,10 @@ export default function RootLayout({
             <BrandLogo className="splash-logo" />
             <span className="splash-count" />
           </div>
+          {/* The signature's ink again, alone, in difference blend: a stencil over the photographs while the disc keeps its colour. */}
+          <div className="splash-mark splash-ink">
+            <BrandLogo className="splash-logo" />
+          </div>
         </div>
         <a href="#main-content" className="skip-link">
           Skip to content
@@ -104,7 +108,10 @@ export default function RootLayout({
         <Navigation />
         <main id="main-content" tabIndex={-1}>
           <div id="smooth-content">
-            <ViewTransition default="page">{children}</ViewTransition>
+            <ViewTransition default="page">
+              {/* One element, so the whole page moves as one piece in the curtain (React names each top-level child separately). */}
+              <div className="page-root">{children}</div>
+            </ViewTransition>
           </div>
         </main>
         <SiteFooter />

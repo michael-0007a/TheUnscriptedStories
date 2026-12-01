@@ -19,7 +19,11 @@ for (const [width, height] of [
   test(`all five pages fit ${width}x${height}`, async ({ page }) => {
     test.setTimeout(60000);
     const errors: string[] = [];
-    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("pageerror", (error) => {
+      // WebKit reports link prefetches cancelled by the next page.goto as errors; a visitor never sees them.
+      if (!/_rsc=.*access control checks/.test(error.message))
+        errors.push(error.message);
+    });
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const route of routes) {
@@ -92,6 +96,7 @@ test("statement appears once and navigation opens real pages", async ({
 test("mobile journal uses a grid and full-frame accessible viewer", async ({
   page,
 }) => {
+  test.setTimeout(90000); // checks all 51 photographs one by one
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/stories");
   const tile = page.locator(".gallery-tile").nth(1);
@@ -304,22 +309,29 @@ test("home chapters link to the detailed pages", async ({
 
 test("scrolling shows everything, wide photos line up, and 404 is branded", async ({
   page,
+  isMobile,
 }) => {
   await page.goto("/stories");
   await page.mouse.move(700, 400);
   const height = await page.evaluate(() => document.body.scrollHeight);
   for (let y = 0; y < height; y += 600) {
-    await page.mouse.wheel(0, 600);
+    // Phones have no wheel; a plain scroll stands in for the swipe.
+    if (isMobile) await page.evaluate(() => window.scrollBy(0, 600));
+    else await page.mouse.wheel(0, 600);
     await page.waitForTimeout(100);
   }
   await expect(page.locator(".rv-wait")).toHaveCount(0, { timeout: 5000 });
-  const wide = page.locator(".gallery-tile.is-wide").first();
-  const sizes = await wide.evaluate((el) => {
-    const row = el.getBoundingClientRect().top;
-    const next = el.nextElementSibling ?? el.previousElementSibling!;
-    return [el.getBoundingClientRect().height, next.getBoundingClientRect().height, row];
+  // Photos that share a row are the same height, wide or tall, at this screen's column count.
+  const ragged = await page.locator(".gallery-tile").evaluateAll((tiles) => {
+    const rows = new Map<number, number[]>();
+    for (const t of tiles) {
+      const r = t.getBoundingClientRect();
+      const top = Math.round(r.top);
+      rows.set(top, [...(rows.get(top) ?? []), r.height]);
+    }
+    return [...rows.values()].filter((h) => Math.max(...h) - Math.min(...h) >= 2).length;
   });
-  expect(Math.abs(sizes[0] - sizes[1])).toBeLessThan(2);
+  expect(ragged).toBe(0);
   const flat = await page
     .locator(".gallery-tile")
     .evaluateAll((tiles) =>

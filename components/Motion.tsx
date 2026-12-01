@@ -10,6 +10,18 @@ let lenis: Lenis | null = null;
 export function Motion() {
   const pathname = usePathname();
 
+  // The page-change curtain pins the old page where it was seen (globals.css, --vt-y).
+  useEffect(() => {
+    const pin = () =>
+      document.documentElement.style.setProperty("--vt-y", `${window.scrollY}px`);
+    document.addEventListener("click", pin, true);
+    window.addEventListener("popstate", pin, true);
+    return () => {
+      document.removeEventListener("click", pin, true);
+      window.removeEventListener("popstate", pin, true);
+    };
+  }, []);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     lenis = new Lenis({

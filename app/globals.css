@@ -227,22 +227,27 @@ blockquote {
   inset: var(--nav-height) 0 0;
   z-index: var(--z-modal);
   background: var(--color-paper);
-  opacity: 0;
   visibility: hidden;
+  clip-path: inset(0 0 100% 0);
   transition:
-    opacity var(--dur-short) var(--ease-out),
-    visibility var(--dur-short) var(--ease-out);
+    clip-path 700ms var(--ease-out),
+    visibility 0s linear 700ms;
 }
 .menu-overlay.active {
-  opacity: 1;
   visibility: visible;
+  clip-path: inset(0);
+  transition:
+    clip-path 700ms var(--ease-out),
+    visibility 0s;
 }
 .menu-overlay ul {
   padding-block: var(--space-xl);
 }
 .menu-overlay li {
+  overflow: clip;
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
+/* Each link rises out of its own row, one after another; pointing at one quiets the rest. */
 .menu-link {
   display: block;
   padding-block: var(--space-md);
@@ -251,6 +256,23 @@ blockquote {
   font-size: var(--text-section);
   line-height: 1.1;
   text-decoration: none;
+  transform: translateY(110%);
+  transition:
+    transform 400ms var(--ease-in),
+    opacity var(--dur-short) var(--ease-out);
+}
+.menu-overlay.active .menu-link {
+  transform: none;
+  transition:
+    transform 900ms var(--ease-out) calc(120ms + var(--i, 0) * 70ms),
+    opacity var(--dur-short) var(--ease-out);
+}
+.menu-overlay ul:has(.menu-link:hover) .menu-link:not(:hover) {
+  opacity: 0.35;
+}
+/* Rows clip their link, so its ring sits inside. */
+.menu-link:focus-visible {
+  outline-offset: -2px;
 }
 .menu-link[aria-current="page"] {
   color: var(--color-accent);
@@ -1278,28 +1300,58 @@ figcaption {
   outline-offset: 2px;
 }
 
-/* ---------- Page changes: the old page drifts up and fades, the new one rises in after it ---------- */
+/* ---------- Page changes: a curtain. The new page wipes in from the right over the old one, which slides back and darkens ---------- */
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
 }
-::view-transition-old(.page) {
-  animation: page-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+/* The group holds the old page where it was seen (no swoop), and the new page is shifted down by that scroll
+   (--vt-y, set on click in Motion) so it lands at the top; both snap to the new layout as the curtain ends. */
+::view-transition-group(.page) {
+  animation-duration: 900ms;
+  animation-timing-function: steps(1, end);
+}
+/* Opaque, so the incoming page hides the outgoing one instead of showing it through its gaps. */
+.page-root {
+  background: var(--color-paper);
+}
+/* A curtain, not a crossfade: the new page lies flat on top of the old one. */
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  mix-blend-mode: normal;
 }
 ::view-transition-new(.page) {
-  animation: page-in 480ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+  z-index: 1;
+}
+::view-transition-old(.page) {
+  animation: page-out 900ms var(--ease-out) both;
+}
+::view-transition-new(.page) {
+  translate: 0 var(--vt-y, 0px);
+  animation: page-in 900ms var(--ease-out) both;
+}
+/* The nav stays above the moving pages. */
+.site-nav {
+  view-transition-name: site-nav;
+}
+::view-transition-group(site-nav) {
+  z-index: 1;
 }
 @keyframes page-out {
   to {
-    opacity: 0;
-    transform: translateY(-12px);
+    transform: translateX(-20%);
+    filter: brightness(0.35);
   }
 }
+/* The edge and the page move together, but the page travels less: a little depth. */
 @keyframes page-in {
   from {
-    opacity: 0;
-    transform: translateY(20px);
+    transform: translateX(12%);
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 
@@ -1394,6 +1446,15 @@ html.lenis body {
 [data-splash="pile"] .splash-mark {
   --splash-out: 3150ms;
 }
+/* A stencil: the ink lives on its own layer in difference blend, so where a print slides under the signature
+   the letters show it in negative, while the disc below keeps its colour. */
+.splash-ink {
+  mix-blend-mode: difference;
+}
+.splash-mark:not(.splash-ink) :is(.logo-script, .logo-small),
+.splash-ink .logo-disc {
+  visibility: hidden;
+}
 [data-splash="pile"] .splash-count {
   animation-name: splash-count, splash-fade-out;
   animation-duration: 1450ms, 400ms;
@@ -1454,7 +1515,6 @@ html.lenis body {
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .frame,
-    .gallery-tile,
     .steps li,
     .quote-lead,
     .quote-grid figure {
@@ -1462,11 +1522,43 @@ html.lenis body {
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
+    /* Large screens only: 51 scroll timelines cost phones ~300ms of main thread on load. */
+    @media (min-width: 60rem) {
+      .gallery-tile {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
     .about-feature-media img {
       animation: drift linear both;
       animation-timeline: view();
       animation-range: cover;
     }
+  }
+}
+/* Headings rise out from behind their own baseline, as if a line were lifting them. */
+@media (prefers-reduced-motion: no-preference) {
+  main h1:not(.visually-hidden) {
+    animation: line-up 1200ms var(--ease-out) 150ms both;
+  }
+  @supports (animation-timeline: view()) {
+    main h2:not(.visually-hidden) {
+      animation: line-up linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
+}
+/* The clip's bottom stays on the heading's last line while the words travel up through it. */
+@keyframes line-up {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(-0.3em -0.5em 100% -0.5em);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-0.3em -0.5em -0.3em -0.5em);
   }
 }
 @keyframes rise {
@@ -1591,6 +1683,7 @@ html.lenis body {
     display: none;
   }
   .menu-overlay,
+  .menu-link,
   .faq-sign::before,
   .faq-sign::after {
     transition: none;
@@ -1598,5 +1691,8 @@ html.lenis body {
   ::view-transition-old(.page),
   ::view-transition-new(.page) {
     animation: none;
+  }
+  .menu-link {
+    transform: none;
   }
 }
