@@ -1520,14 +1520,14 @@ html.lenis body {
     .quote-grid figure {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+      animation-range: entry 0% entry 100px; /* a fixed distance, so tall photos at the fold do not rest half-faded */
     }
     /* Large screens only: 51 scroll timelines cost phones ~300ms of main thread on load. */
     @media (min-width: 60rem) {
       .gallery-tile {
         animation: rise linear both;
         animation-timeline: view();
-        animation-range: entry 0% entry 70%;
+        animation-range: entry 0% entry 100px; /* a fixed distance, so tall photos at the fold do not rest half-faded */
       }
     }
     .about-feature-media img {
