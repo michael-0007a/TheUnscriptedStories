@@ -17,7 +17,7 @@ const GAP = 170; // between prints rising in
 const RISE = 950;
 const SPREAD_AT = 3350; // the splash lifts and the pile spreads into the grid
 const SPREAD = 1300;
-const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+const EASE_OUT = "cubic-bezier(0.24, 1, 0.52, 1)"; // the house ease, same as --ease-out
 const EASE_IN_OUT = "cubic-bezier(0.76, 0, 0.24, 1)";
 
 /** After the splash on the home page: prints rise into a loose pile over the logo, then spread into their hero places. */

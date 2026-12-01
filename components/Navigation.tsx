@@ -132,8 +132,8 @@ export function Navigation() {
         inert={!open}
       >
         <ul className="content-shell">
-          {navigation.menu.map((link) => (
-            <li key={link.href}>
+          {navigation.menu.map((link, i) => (
+            <li key={link.href} style={{ "--i": i } as React.CSSProperties}>
               <Link
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
