@@ -1,27 +1,24 @@
-import { BotanicalArt } from "@/components/BotanicalArt";
-
+/** Banner opening for inner pages: the head large, its one line beneath, the first section in view. */
 export function PageIntro({
-  eyebrow,
   title,
   accent,
   description,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   accent: string;
   description: string;
 }) {
   return (
-    <header className="page-intro content-shell">
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
+    <header className="page-intro">
+      <div className="content-shell page-intro-grid">
         <h1>
           {title}
-          <em>{accent}</em>
+          <br />
+          {accent}
         </h1>
-        <p className="page-description">{description}</p>
+        <p className="lead">{description}</p>
       </div>
-      <BotanicalArt className="page-intro-art" />
     </header>
   );
 }

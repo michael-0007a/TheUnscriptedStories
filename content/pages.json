@@ -9,7 +9,11 @@
     "eyebrow": "The people behind the lens",
     "title": "We’re here for",
     "accent": "the real thing.",
-    "description": "A little curiosity. A lot of care. And a belief that the most meaningful photographs begin when you forget the camera is there."
+    "description": "A little curiosity. A lot of care. And a belief that the most meaningful photographs begin when you forget the camera is there.",
+    "image": {
+      "src": "/images/DQMnIQxAe26_1.jpg",
+      "alt": "An older guest dancing with joy at a wedding reception"
+    }
   },
   "experience": {
     "eyebrow": "The experience",

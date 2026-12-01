@@ -17,7 +17,33 @@
     "note": "Honest. Intimate. Yours.",
     "accent": "can’t be scripted.",
     "edition": "Films / Stills / Feeling",
-    "signoff": "Always, unscripted."
+    "signoff": "Always, unscripted.",
+    "grid": [
+      {
+        "src": "/images/DE9QtH8hX0h_4.jpg",
+        "alt": "Couple in red wedding attire laughing cheek to cheek"
+      },
+      {
+        "src": "/images/DNu9C4w4iwe_4.jpg",
+        "alt": "Groom kissing the bride's forehead among palm leaves"
+      },
+      {
+        "src": "/images/DWzARV6AcSU_5.jpg",
+        "alt": "Bride dancing with friends at a night reception"
+      },
+      {
+        "src": "/images/DATQOA9T60c_6.jpg",
+        "alt": "Bride smiling down at her bouquet in a garden"
+      },
+      {
+        "src": "/images/DULJF6hAVTF_cover.jpg",
+        "alt": "Bride smiling at the groom, holding white lilies"
+      },
+      {
+        "src": "/images/DNsYWUEQgZT_1.jpg",
+        "alt": "Couple laughing together, her head resting on his"
+      }
+    ]
   },
   "philosophy": {
     "eyebrow": "The philosophy",
@@ -88,16 +114,6 @@
         "className": "project-item group h-full w-[80vw] sm:w-[45vw] md:w-[32vw] flex-shrink-0 relative"
       },
       {
-        "id": "images-3",
-        "image": {
-          "src": "/images/C5Vt41YBDV8_3.jpg",
-          "alt": "Black and white photograph of a couple embracing outdoors",
-          "width": "1080",
-          "height": "638"
-        },
-        "className": "project-item group h-full w-[80vw] sm:w-[55vw] md:w-[42vw] flex-shrink-0 relative"
-      },
-      {
         "id": "images-4",
         "image": {
           "src": "/images/DATQOA9T60c_8.jpg",
@@ -106,26 +122,6 @@
           "height": "1350"
         },
         "className": "project-item group h-full w-[80vw] sm:w-[40vw] md:w-[28vw] flex-shrink-0 relative"
-      },
-      {
-        "id": "images-5",
-        "image": {
-          "src": "/images/DQMnIQxAe26_5.jpg",
-          "alt": "Wedding celebration filled with dancing guests",
-          "width": "1080",
-          "height": "720"
-        },
-        "className": "project-item group h-full w-[80vw] sm:w-[60vw] md:w-[45vw] flex-shrink-0 relative"
-      },
-      {
-        "id": "images-6",
-        "image": {
-          "src": "/images/DVyVU9iEe2b_3.jpg",
-          "alt": "Close-up of the bride and groom holding hands",
-          "width": "1080",
-          "height": "720"
-        },
-        "className": "project-item group h-full w-[80vw] sm:w-[45vw] md:w-[35vw] flex-shrink-0 relative"
       },
       {
         "id": "images-7",
@@ -146,6 +142,468 @@
           "height": "1350"
         },
         "className": "project-item group h-full w-[80vw] sm:w-[50vw] md:w-[40vw] flex-shrink-0 relative pr-6 sm:pr-10 md:pr-16"
+      },
+      {
+        "id": "images-9",
+        "image": {
+          "src": "/images/DATQOA9T60c_7.jpg",
+          "alt": "Bride and groom walking down a quiet road",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-3",
+        "image": {
+          "src": "/images/C5Vt41YBDV8_3.jpg",
+          "alt": "Black and white photograph of a couple embracing outdoors",
+          "width": "1080",
+          "height": "638"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[55vw] md:w-[42vw] flex-shrink-0 relative"
+      },
+      {
+        "id": "images-10",
+        "image": {
+          "src": "/images/DE9QtH8hX0h_6.jpg",
+          "alt": "Couple laughing together, cheek to cheek",
+          "width": "1080",
+          "height": "1349"
+        }
+      },
+      {
+        "id": "images-11",
+        "image": {
+          "src": "/images/DWzARV6AcSU_4.jpg",
+          "alt": "Bride twirling on the lawn at night",
+          "width": "1080",
+          "height": "1440"
+        }
+      },
+      {
+        "id": "images-5",
+        "image": {
+          "src": "/images/DQMnIQxAe26_5.jpg",
+          "alt": "Wedding celebration filled with dancing guests",
+          "width": "1080",
+          "height": "720"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[60vw] md:w-[45vw] flex-shrink-0 relative"
+      },
+      {
+        "id": "images-12",
+        "image": {
+          "src": "/images/C9KhHecS5lT_5.jpg",
+          "alt": "Couple holding hands in the shallow surf",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-13",
+        "image": {
+          "src": "/images/DKjSFNyBUaz_4.jpg",
+          "alt": "Close portrait of the groom in dramatic light",
+          "width": "1080",
+          "height": "1439"
+        }
+      },
+      {
+        "id": "images-6",
+        "image": {
+          "src": "/images/DVyVU9iEe2b_3.jpg",
+          "alt": "Close-up of the bride and groom holding hands",
+          "width": "1080",
+          "height": "720"
+        },
+        "className": "project-item group h-full w-[80vw] sm:w-[45vw] md:w-[35vw] flex-shrink-0 relative"
+      },
+      {
+        "id": "images-14",
+        "image": {
+          "src": "/images/DW6b3dLkbF3_5.jpg",
+          "alt": "Bride hiding a smile behind a folding fan",
+          "width": "1080",
+          "height": "1440"
+        }
+      },
+      {
+        "id": "images-15",
+        "image": {
+          "src": "/images/DE9QtH8hX0h_1.jpg",
+          "alt": "Couple in a room decorated with red flowers",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-41",
+        "image": {
+          "src": "/images/C2tqY6tv1b7_3.jpg",
+          "alt": "Bride and groom walking out through cheering guests",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-16",
+        "image": {
+          "src": "/images/DNu9C4w4iwe_2.jpg",
+          "alt": "Groom leaning against a wall in a pool of light",
+          "width": "1080",
+          "height": "1439"
+        }
+      },
+      {
+        "id": "images-17",
+        "image": {
+          "src": "/images/C9KhHecS5lT_2.jpg",
+          "alt": "Couple standing by driftwood at the edge of the sea",
+          "width": "1080",
+          "height": "1324"
+        }
+      },
+      {
+        "id": "images-42",
+        "image": {
+          "src": "/images/Cv_zkddB-iG_4.jpg",
+          "alt": "Friends dancing wildly at a night reception",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-18",
+        "image": {
+          "src": "/images/DDOoB56hN88_4.jpg",
+          "alt": "Couple touching foreheads, wearing wedding garlands",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-19",
+        "image": {
+          "src": "/images/DWzARV6AcSU_3.jpg",
+          "alt": "Groom in a white tuxedo dancing beside the bride",
+          "width": "1080",
+          "height": "1439"
+        }
+      },
+      {
+        "id": "images-43",
+        "image": {
+          "src": "/images/C_vbDm1ThxY_7.jpg",
+          "alt": "Wedding rings resting on an open Bible",
+          "width": "1080",
+          "height": "726"
+        }
+      },
+      {
+        "id": "images-20",
+        "image": {
+          "src": "/images/DATQOA9T60c_3.jpg",
+          "alt": "Portrait of the groom in a bow tie and boutonniere",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-21",
+        "image": {
+          "src": "/images/DNu9C4w4iwe_3.jpg",
+          "alt": "Bride standing in a hotel corridor beside a lantern",
+          "width": "1080",
+          "height": "1440"
+        }
+      },
+      {
+        "id": "images-44",
+        "image": {
+          "src": "/images/CyQswK0LAEf_cover.jpg",
+          "alt": "Couple among tall trees by the shore",
+          "width": "1080",
+          "height": "608"
+        }
+      },
+      {
+        "id": "images-22",
+        "image": {
+          "src": "/images/DE9QtH8hX0h_5.jpg",
+          "alt": "Couple embracing among dark leaves at night",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-23",
+        "image": {
+          "src": "/images/DW6b3dLkbF3_7.jpg",
+          "alt": "Close-up of the couple's joined hands",
+          "width": "1080",
+          "height": "1440"
+        }
+      },
+      {
+        "id": "images-45",
+        "image": {
+          "src": "/images/DEmHsaHhcDh_2.jpg",
+          "alt": "Bride's tears wiped away as her veil is set",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-24",
+        "image": {
+          "src": "/images/DGOHMUrBfi0_cover.jpg",
+          "alt": "Bride and groom walking in front of a white house",
+          "width": "720",
+          "height": "1280"
+        }
+      },
+      {
+        "id": "images-25",
+        "image": {
+          "src": "/images/Cy75S2julJZ_1.jpg",
+          "alt": "Smiling groom in a turban, seen through a car window",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-46",
+        "image": {
+          "src": "/images/DQMnIQxAe26_2.jpg",
+          "alt": "Guests dancing in a blur of colour and light",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-26",
+        "image": {
+          "src": "/images/DATQOA9T60c_5.jpg",
+          "alt": "Groom laughing against a wall of ivy",
+          "width": "1080",
+          "height": "1351"
+        }
+      },
+      {
+        "id": "images-27",
+        "image": {
+          "src": "/images/DWzARV6AcSU_2.jpg",
+          "alt": "Bride dancing with guests under string lights",
+          "width": "1080",
+          "height": "1439"
+        }
+      },
+      {
+        "id": "images-47",
+        "image": {
+          "src": "/images/C_VRXHkzJAQ_5.jpg",
+          "alt": "Bridesmaids arranging the bride's long train",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-28",
+        "image": {
+          "src": "/images/DDOoB56hN88_3.jpg",
+          "alt": "Couple embracing beside a white arched window",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-29",
+        "image": {
+          "src": "/images/DKjSFNyBUaz_3.jpg",
+          "alt": "Groom in a tuxedo walking down a sunlit lane",
+          "width": "1080",
+          "height": "1440"
+        }
+      },
+      {
+        "id": "images-48",
+        "image": {
+          "src": "/images/DIMEV-QBAB1_1.jpg",
+          "alt": "Flower girl peeking out from behind a curtain",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-30",
+        "image": {
+          "src": "/images/DE9QtH8hX0h_2.jpg",
+          "alt": "Couple in red and black sharing a sofa",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-31",
+        "image": {
+          "src": "/images/DW6b3dLkbF3_6.jpg",
+          "alt": "Groom lifting the bride's gown as they walk",
+          "width": "1080",
+          "height": "1439"
+        }
+      },
+      {
+        "id": "images-49",
+        "image": {
+          "src": "/images/C2tqY6tv1b7_2.jpg",
+          "alt": "Bride laughing in her gown on the church steps",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-32",
+        "image": {
+          "src": "/images/DRUkC4TgcOh_cover.jpg",
+          "alt": "Couple portrait in strong side light",
+          "width": "640",
+          "height": "1136"
+        }
+      },
+      {
+        "id": "images-33",
+        "image": {
+          "src": "/images/DATQOA9T60c_4.jpg",
+          "alt": "Bride glancing over her shoulder, holding her bouquet",
+          "width": "1080",
+          "height": "1352"
+        }
+      },
+      {
+        "id": "images-50",
+        "image": {
+          "src": "/images/Cv_zkddB-iG_7.jpg",
+          "alt": "Bride laughing as guests reach for her on the dance floor",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-34",
+        "image": {
+          "src": "/images/DWzARV6AcSU_7.jpg",
+          "alt": "Couple dancing in the middle of their reception",
+          "width": "1080",
+          "height": "1439"
+        }
+      },
+      {
+        "id": "images-35",
+        "image": {
+          "src": "/images/DFH99mmBpzd_cover.jpg",
+          "alt": "Groom in a turban leaning in towards the smiling bride",
+          "width": "640",
+          "height": "1136"
+        }
+      },
+      {
+        "id": "images-51",
+        "image": {
+          "src": "/images/C_vbDm1ThxY_2.jpg",
+          "alt": "Bride climbing the steps with her bouquet",
+          "width": "1080",
+          "height": "726"
+        }
+      },
+      {
+        "id": "images-36",
+        "image": {
+          "src": "/images/DKjSFNyBUaz_1.jpg",
+          "alt": "Groom standing among the roots of a giant banyan tree",
+          "width": "1080",
+          "height": "1440"
+        }
+      },
+      {
+        "id": "images-37",
+        "image": {
+          "src": "/images/DDOoB56hN88_1.jpg",
+          "alt": "Couple in jasmine garlands, the bride resting her head on the groom",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-52",
+        "image": {
+          "src": "/images/DPBzmQBAXc5_4.jpg",
+          "alt": "Drummers playing at the wedding procession",
+          "width": "1080",
+          "height": "608"
+        }
+      },
+      {
+        "id": "images-38",
+        "image": {
+          "src": "/images/DW6b3dLkbF3_8.jpg",
+          "alt": "Couple walking, blurred with motion",
+          "width": "1080",
+          "height": "1440"
+        }
+      },
+      {
+        "id": "images-39",
+        "image": {
+          "src": "/images/DATQOA9T60c_1.jpg",
+          "alt": "Groom seated on a chair in a black tuxedo",
+          "width": "1080",
+          "height": "1350"
+        }
+      },
+      {
+        "id": "images-53",
+        "image": {
+          "src": "/images/CwrvjclOqbD_cover.jpg",
+          "alt": "Bride looking out through open doors to a balcony",
+          "width": "1080",
+          "height": "608"
+        }
+      },
+      {
+        "id": "images-54",
+        "image": {
+          "src": "/images/DEmHsaHhcDh_5.jpg",
+          "alt": "Bride hugging a friend among the guests",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-55",
+        "image": {
+          "src": "/images/C_VRXHkzJAQ_6.jpg",
+          "alt": "Guest smiling as the room moves around her",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-56",
+        "image": {
+          "src": "/images/DQMnIQxAe26_4.jpg",
+          "alt": "Guests dancing with their arms in the air",
+          "width": "1080",
+          "height": "720"
+        }
+      },
+      {
+        "id": "images-40",
+        "image": {
+          "src": "/images/DW6b3dLkbF3_2.jpg",
+          "alt": "Groom waiting by an old garden doorway",
+          "width": "1080",
+          "height": "1439"
+        }
       }
     ],
     "eyebrow": "Moving archive",
@@ -153,7 +611,98 @@
     "href": "/contact",
     "linkLabel": "Open archive",
     "href2": "/contact",
-    "linkLabel2": "Open archive"
+    "linkLabel2": "Open archive",
+    "chapters": [
+      {
+        "title": "Before",
+        "line": "Veils, nerves, a last look in the mirror.",
+        "ids": [
+          "images-45",
+          "images-14",
+          "images-33",
+          "images-40",
+          "images-21",
+          "images-47",
+          "images-48",
+          "images-53",
+          "images-20",
+          "images-39",
+          "images-25",
+          "images-16"
+        ]
+      },
+      {
+        "title": "The vows",
+        "line": "Rings, steps, and everyone cheering.",
+        "ids": [
+          "images-43",
+          "images-18",
+          "images-37",
+          "images-6",
+          "images-51",
+          "images-49",
+          "images-41"
+        ]
+      },
+      {
+        "title": "Just the two of you",
+        "line": "The quiet in between.",
+        "ids": [
+          "images-44",
+          "images-8",
+          "images-12",
+          "images-17",
+          "images-9",
+          "images-29",
+          "images-31",
+          "images-3",
+          "images-38",
+          "images-24",
+          "images-2",
+          "images-10",
+          "images-15",
+          "images-23",
+          "images-28",
+          "images-32",
+          "images-35",
+          "images-13",
+          "images-1",
+          "images-36",
+          "images-22",
+          "images-26"
+        ]
+      },
+      {
+        "title": "Then, the party",
+        "line": "Drums, dancing, no schedule.",
+        "ids": [
+          "images-52",
+          "images-5",
+          "images-19",
+          "images-34",
+          "images-11",
+          "images-27",
+          "images-42",
+          "images-50",
+          "images-54",
+          "images-55"
+        ]
+      }
+    ],
+    "homePreview": [
+      "images-45",
+      "images-14",
+      "images-40",
+      "images-43",
+      "images-18",
+      "images-37",
+      "images-44",
+      "images-8",
+      "images-12",
+      "images-50",
+      "images-27",
+      "images-11"
+    ]
   },
   "director": {
     "image": {
@@ -164,7 +713,7 @@
     },
     "eyebrow": "The heart behind the camera",
     "heading": "For the feeling.\nFor the story.",
-    "description": "The Unscripted Stories is built around a love of honest moments — the nervous excitement, the familiar faces, and the joy that never follows a schedule.",
+    "description": "The Unscripted Stories is built around a love of honest moments: the nervous excitement, the familiar faces, and the joy that never follows a schedule.",
     "description2": "We believe the best memories happen when you’re free to be yourself. So live your day. Be with your people. We’ll be there to see the story as it unfolds."
   },
   "testimonials": {
@@ -201,7 +750,7 @@
       {
         "id": "questions-1",
         "question": "How far in advance should we book?",
-        "answer": "Most couples book 6–12 months ahead, especially for peak season and destination weddings. If your date is sooner, reach out anyway — availability sometimes opens up.",
+        "answer": "Most couples book 6 to 12 months ahead, especially for peak season and destination weddings. If your date is sooner, reach out anyway. Availability sometimes opens up.",
         "className": "group py-6"
       },
       {
@@ -213,7 +762,7 @@
       {
         "id": "questions-3",
         "question": "How long until we receive the film and gallery?",
-        "answer": "A short teaser typically arrives within a week. The full film and edited stills gallery follow within 8–10 weeks, depending on the season.",
+        "answer": "A short teaser typically arrives within a week. The full film and edited stills gallery follow within 8 to 10 weeks, depending on the season.",
         "className": "group py-6"
       },
       {
@@ -305,10 +854,9 @@
   },
   "seo": {
     "title": "The Unscripted Stories | Cinematic Wedding Films & Photography",
-    "description": "The Unscripted Stories is a cinematic wedding film and photography studio. Observational, unscripted coverage of weddings and events — real moments, clean frames, no forced drama.",
-    "socialDescription": "Wedding films and photographs with a calm, cinematic feel — made for couples who want the day remembered honestly, without rushing the feeling.",
+    "description": "The Unscripted Stories is a cinematic wedding film and photography studio. Observational, unscripted coverage of weddings and events: real moments, clean frames, no forced drama.",
+    "socialDescription": "Wedding films and photographs with a calm, cinematic feel, made for couples who want the day remembered honestly, without rushing the feeling.",
     "url": "https://www.theunscriptedstories.com",
     "socialImage": "/images/DW6b3dLkbF3_1.jpg"
   }
 }
-
